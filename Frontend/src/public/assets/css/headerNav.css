@@ -1,4 +1,4 @@
-/* ========================================================
+﻿/* ========================================================
    RICH HEADER NAVIGATION & SEARCH BAR - 3TV TRAVEL
    ======================================================== */
 
@@ -33,7 +33,7 @@
   box-sizing: border-box !important;
 }
 
-/* 1. Phần bên trái: Logo & Menu điều hướng */
+/* 1. Pháº§n bÃªn trÃ¡i: Logo & Menu Ä‘iá»u hÆ°á»›ng */
 .header__left {
   display: flex !important;
   align-items: center !important;
@@ -63,7 +63,7 @@
   object-fit: contain !important;
 }
 
-/* Danh sách Menu */
+/* Danh sÃ¡ch Menu */
 .header__nav {
   display: flex !important;
   align-items: center !important;
@@ -118,7 +118,7 @@
   color: #0b5da7 !important;
 }
 
-/* Huy hiệu HOT cho Khuyến Mãi */
+/* Huy hiá»‡u HOT cho Khuyáº¿n MÃ£i */
 .header__hot-badge {
   background: linear-gradient(135deg, #ef4444 0%, #f97316 100%) !important;
   color: #ffffff !important;
@@ -142,7 +142,7 @@
   }
 }
 
-/* Nút Tour đã đặt */
+/* NÃºt Tour Ä‘Ã£ Ä‘áº·t */
 #header-nav-my-orders.is-hidden,
 #header-nav-my-orders[style*="display: none"] {
   display: none !important;
@@ -171,7 +171,7 @@
   color: #ffffff !important;
 }
 
-/* Menu Dropdown xổ xuống cho điểm đến */
+/* Menu Dropdown xá»• xuá»‘ng cho Ä‘iá»ƒm Ä‘áº¿n */
 .header__dropdown {
   position: absolute !important;
   top: 100% !important;
@@ -190,7 +190,7 @@
   border: 1px solid #e2e8f0 !important;
 }
 
-/* Vùng đệm để chuột rê không bị mất hover */
+/* VÃ¹ng Ä‘á»‡m Ä‘á»ƒ chuá»™t rÃª khÃ´ng bá»‹ máº¥t hover */
 .header__nav-item::after {
   content: '';
   position: absolute;
@@ -252,7 +252,7 @@
   margin: 5px 0 !important;
 }
 
-/* 2. Phần bên phải: Tìm kiếm nhanh, Hotline, Tài khoản */
+/* 2. Pháº§n bÃªn pháº£i: TÃ¬m kiáº¿m nhanh, Hotline, TÃ i khoáº£n */
 .header__right {
   display: flex !important;
   align-items: center !important;
@@ -260,7 +260,7 @@
   flex-shrink: 0 !important;
 }
 
-/* Thanh tìm kiếm nhanh */
+/* Thanh tÃ¬m kiáº¿m nhanh */
 .header__search {
   position: relative !important;
   display: flex !important;
@@ -315,7 +315,7 @@
   transform: scale(1.05) !important;
 }
 
-/* Huy hiệu Hotline 24/7 */
+/* Huy hiá»‡u Hotline 24/7 */
 .header__hotline {
   display: flex !important;
   align-items: center !important;
@@ -376,7 +376,7 @@
   color: #065f46 !important;
 }
 
-/* Khối nút đăng nhập/đăng ký */
+/* Khá»‘i nÃºt Ä‘Äƒng nháº­p/Ä‘Äƒng kÃ½ */
 .header .header__container .header__content .header__button,
 .header__button {
   display: flex !important;
@@ -387,6 +387,8 @@
   flex-shrink: 0 !important;
 }
 
+.header .header__container .header__content .header__button.hide,
+.header .header__button.hide,
 .header__button.hide {
   display: none !important;
 }
@@ -432,7 +434,7 @@
   border-color: #084379 !important;
 }
 
-/* Khối thông tin khách hàng đã đăng nhập */
+/* Khá»‘i thÃ´ng tin khÃ¡ch hÃ ng Ä‘Ã£ Ä‘Äƒng nháº­p */
 .header .header__container .header__content .header__infor-customer,
 .header__infor-customer {
   display: flex !important;
