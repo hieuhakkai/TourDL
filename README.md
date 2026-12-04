@@ -22,7 +22,7 @@ Nền tảng đặt tour du lịch trực tuyến toàn diện, xây dựng trê
 - **Quản lý Tour & Lịch khởi hành**: Thêm mới, chỉnh sửa thông tin tour, cấu hình ngày khởi hành và số lượng chỗ.
 - **Quản lý Khách hàng & Đơn đặt tour**: Theo dõi tiến trình đơn hàng, xác nhận hoặc hủy tour.
 - **Quản lý Voucher & Ưu đãi**: Tạo mã giảm giá, thiết lập hạn sử dụng và tỷ lệ chiết khấu.
-- **Quản lý Banner Slider**: Đăng tải hình ảnh banner, thiết lập thứ tự hiển thị và chuyển đổi trạng thái ẩn/hiện.
+- **Quản lý Banner Slider**: Đăng tải hình ảnh banner, thiết lập thứ tự hiển thị và chuyển đổi trạng thái ẩn/hiện. 
 
 ---
 
