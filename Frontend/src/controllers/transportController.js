@@ -14,7 +14,7 @@ let handleGetValues = async (req, res) => {
     }
     if (result.errCode !== 0) {
       return res.status(400).json(result);
-    }
+    } 
     return res.status(200).json(result);
   } catch (error) {
     console.log(error);
