@@ -13,7 +13,7 @@ CREATE TABLE `member` (
   KEY `tourOrderID` (`tour_order_id`),
   CONSTRAINT `member_ibfk_1` FOREIGN KEY (`tour_order_id`) REFERENCES `tour_order` (`id`) 
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-LOCK TABLES `member` WRITE;
+LOCK TABLES `member` WRITE; 
 UNLOCK TABLES;
 DROP TABLE IF EXISTS `tour`;
 CREATE TABLE `tour` (
