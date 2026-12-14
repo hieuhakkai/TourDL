@@ -52,7 +52,7 @@ setAPIGetTours({
   destination: '',
   tourType: '',
   transportId: '',
-  startDate: currentDay(),
+  startDate: '',
 });
 
 // Function event click
