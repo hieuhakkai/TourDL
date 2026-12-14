@@ -5,3 +5,5 @@ README.md
 **/.idea
 **/.settings
 **/*.log 
+
+.env
