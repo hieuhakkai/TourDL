@@ -1,15 +1,26 @@
-const buttonLogout = document.querySelector('.header__infor-item.logout');
-
-const handleLogout = async () => {
-  sessionStorage.clear();
-  await axios.post('http://localhost:3124/api/v1/auth/logout');
-  window.location.href = '/';
+window.handleLogout = async function (e) {
+  if (e && e.preventDefault) e.preventDefault();
+  try {
+    sessionStorage.clear();
+    localStorage.clear();
+    // Gọi API xóa SessionID cookie
+    if (window.axios) {
+      await axios.post('/api/v1/auth/logout');
+    } else {
+      await fetch('/api/v1/auth/logout', { method: 'POST' });
+    }
+  } catch (error) {
+    console.error('Error during logout:', error);
+  } finally {
+    // Luôn chuyển hướng về trang đăng nhập
+    window.location.href = '/login';
+  }
 };
 
-const setEventLogout = () => {
-  if (!buttonLogout) return;
-  buttonLogout.addEventListener('click', handleLogout);
-};
-
-setEventLogout();
-
+document.addEventListener('DOMContentLoaded', function () {
+  const logoutButtons = document.querySelectorAll('#admin-logout-btn, .header__infor-item.logout, .nav-button-logout');
+  logoutButtons.forEach(function (btn) {
+    btn.removeEventListener('click', window.handleLogout);
+    btn.addEventListener('click', window.handleLogout);
+  });
+});
