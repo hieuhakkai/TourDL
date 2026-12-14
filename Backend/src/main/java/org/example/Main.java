@@ -14,20 +14,23 @@ public class Main {
 			// Ignore missing or malformed .env files in Docker/container environments.
 		}
 
-		String mailUsername = System.getenv("MAIL_USERNAME");
-		if (mailUsername == null && dotenv != null) {
-			mailUsername = dotenv.get("MAIL_USERNAME");
-		}
-		if (mailUsername != null) {
-			System.setProperty("MAIL_USERNAME", mailUsername);
-		}
-
-		String mailPassword = System.getenv("MAIL_PASSWORD");
-		if (mailPassword == null && dotenv != null) {
-			mailPassword = dotenv.get("MAIL_PASSWORD");
-		}
-		if (mailPassword != null) {
-			System.setProperty("MAIL_PASSWORD", mailPassword);
+		String[] envKeys = {
+			"MAIL_USERNAME",
+			"MAIL_PASSWORD",
+			"SERVER_PORT",
+			"SPRING_DATASOURCE_URL",
+			"SPRING_DATASOURCE_USERNAME",
+			"SPRING_DATASOURCE_PASSWORD",
+			"SPRING_JPA_HIBERNATE_DDL_AUTO"
+		};
+		for (String key : envKeys) {
+			String val = System.getenv(key);
+			if (val == null && dotenv != null) {
+				val = dotenv.get(key);
+			}
+			if (val != null) {
+				System.setProperty(key, val);
+			}
 		}
 
 		SpringApplication.run(Main.class, args);

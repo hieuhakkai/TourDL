@@ -156,8 +156,13 @@ const initWebRouters = (app) => {
 
     try {
       // Gửi yêu cầu kiểm tra token
+      const backendUrl = (
+        process.env.BACKEND_API_URL ||
+        process.env.URL_BACK_END ||
+        'http://localhost:8080'
+      ).replace(/\/+$/, '');
       const response = await axios.get(
-        `http://localhost:8080/api/User/changePassword?token=${token}`
+        `${backendUrl}/api/User/changePassword?token=${token}`
       );
       // Kiểm tra thông báo từ API
       if (response.message.trim().length > 0) {

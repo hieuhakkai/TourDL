@@ -37,7 +37,7 @@ document.querySelector('.crud-voucher-form').addEventListener('submit', async fu
 
     if (checkType(type, value)) {
         try {
-            const response = await axios.post('http://localhost:8080/api/v1/vouchers', {
+            const response = await axios.post(`${(window.BACKEND_URL || 'http://localhost:8080')}/api/v1/vouchers`, {
                 id: id,
                 voucherName: voucherName,
                 value: value,

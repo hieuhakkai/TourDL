@@ -23,13 +23,13 @@ public class Voucher {
 	private String voucherName;
 
 	@Column(name = "value")
-	private int value;
+	private Integer value;
 
 	@Column(name = "type")
-	private int type; // 0: phan tram - 1: Gia tri tien
+	private Integer type; // 0: phan tram - 1: Gia tri tien
 
 	@Column(name = "status")
-	private int status; // 0: Het han 1:Active -1: Khoa
+	private Integer status; // 0: Het han 1:Active -1: Khoa
 
 	@Column(name = "start_date")
 	private Timestamp startDate;

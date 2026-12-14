@@ -4,45 +4,63 @@
 
 .order-detail {
   width: 100% !important;
-  max-width: 1200px;
+  max-width: 1240px;
   margin: 0 auto;
-  padding: 28px 36px !important;
+  padding: 28px 36px 48px !important;
   box-sizing: border-box;
   font-family: 'Mulish', sans-serif !important;
 }
 
 .order-detail-title {
   text-align: center;
-  font-size: 2.2rem;
+  font-size: 2.4rem;
   font-weight: 800;
   color: #0f172a;
-  margin-bottom: 25px;
+  margin-bottom: 24px;
+  letter-spacing: -0.3px;
 }
 
 .form-infor {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
+  align-items: center;
+  gap: 16px;
   background: #ffffff;
   border: 1px solid #e2e8f0;
   border-radius: 14px;
-  padding: 20px 24px;
-  margin-bottom: 24px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  padding: 18px 24px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
 }
 
 .item-infor {
   display: flex;
+  align-items: center;
   gap: 10px;
-  font-size: 1.4rem;
-  padding: 8px 0;
+  font-size: 1.5rem;
+  padding: 6px 0;
   font-weight: 600;
-  color: #334155;
+  color: #1e293b;
 }
 
-.item-infor strong,
-.item-infor span:first-child {
+.item-infor-title {
   color: #64748b;
   font-weight: 700;
+}
+
+.item-infor-value {
+  color: #0f172a;
+  font-weight: 700;
+}
+
+.infor-tour-order-id {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 12px 20px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
 }
 
 .infor-tour,
@@ -51,8 +69,8 @@
   border: 1px solid #e2e8f0;
   border-radius: 14px;
   overflow: hidden;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
-  margin-bottom: 24px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+  margin-bottom: 22px;
   padding: 0 !important;
 }
 
@@ -62,12 +80,14 @@
   border-bottom: 2px solid #e2e8f0 !important;
   color: #475569 !important;
   padding: 14px 18px !important;
-  font-size: 1.25rem !important;
-  font-weight: 700 !important;
+  font-size: 1.3rem !important;
+  font-weight: 800 !important;
   text-transform: uppercase !important;
   letter-spacing: 0.5px !important;
   display: flex;
+  align-items: center;
   justify-content: space-between;
+  gap: 12px;
 }
 
 .infor-tour-data,
@@ -75,34 +95,180 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 12px 18px !important;
+  gap: 12px;
+  padding: 16px 18px !important;
   border-bottom: 1px solid #f1f5f9;
   background-color: #ffffff;
+  transition: background-color 0.15s ease;
+}
+
+.infor-tour-data:last-child,
+.infor-member-data:last-child {
+  border-bottom: none;
+}
+
+.infor-tour-data:hover,
+.infor-member-data:hover {
+  background-color: #f8fafc;
 }
 
 .infor-tour-header-data,
-.infor-tour-ele {
+.infor-tour-ele,
+.infor-member-header-data,
+.infor-member-ele {
   flex: 1;
   text-align: center;
   color: #1e293b;
-  font-size: 1.35rem;
-  font-weight: 500;
+  font-size: 1.4rem;
+  font-weight: 600;
+  line-height: 1.45;
+  word-break: break-word;
 }
 
+.infor-tour-header-data,
+.infor-member-header-data {
+  color: #475569;
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.infor-tour-ele img {
+  width: 68px !important;
+  height: 68px !important;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+}
+
+.infor-member > p {
+  padding: 18px;
+  text-align: center;
+  font-size: 1.4rem;
+  color: #64748b;
+  margin: 0;
+}
+
+.infor-price {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 14px 22px;
+  margin-bottom: 12px;
+  justify-content: space-between;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+}
+
+.infor-price .item-infor-value {
+  font-size: 1.6rem;
+  color: #0b5da7;
+}
+
+.order-detail-button {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.button-close,
+.button-submit,
+.button-cancel,
 .btn-update-status {
-  padding: 9px 20px;
-  border-radius: 8px;
-  font-size: 1.3rem;
+  padding: 11px 24px;
+  border-radius: 10px;
+  font-size: 1.4rem;
   font-weight: 700;
   border: none;
   cursor: pointer;
-  background: linear-gradient(135deg, #0b5da7 0%, #0284c7 100%);
-  color: #ffffff;
-  box-shadow: 0 2px 8px rgba(11, 93, 167, 0.3);
   transition: all 0.2s ease;
+  font-family: 'Mulish', sans-serif !important;
 }
 
+.button-close {
+  background: #e2e8f0;
+  color: #334155;
+}
+
+.button-close:hover {
+  background: #cbd5e1;
+  transform: translateY(-1px);
+}
+
+.button-submit,
+.btn-update-status {
+  background: linear-gradient(135deg, #0b5da7 0%, #0284c7 100%);
+  color: #ffffff;
+  box-shadow: 0 3px 10px rgba(11, 93, 167, 0.28);
+}
+
+.button-submit:hover,
 .btn-update-status:hover {
   background: linear-gradient(135deg, #084379 0%, #0369a1 100%);
   transform: translateY(-1px);
+}
+
+.button-cancel {
+  background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%);
+  color: #ffffff;
+  box-shadow: 0 3px 10px rgba(220, 38, 38, 0.25);
+}
+
+.button-cancel:hover {
+  background: linear-gradient(135deg, #b91c1c 0%, #dc2626 100%);
+  transform: translateY(-1px);
+}
+
+.loading,
+.error {
+  text-align: center;
+  font-size: 1.5rem;
+  padding: 24px;
+}
+
+/* Dark Mode support */
+[data-theme="dark"] .order-detail-title,
+[data-theme="dark"] .item-infor,
+[data-theme="dark"] .item-infor-value,
+[data-theme="dark"] .infor-tour-ele,
+[data-theme="dark"] .infor-member-ele {
+  color: #f1f5f9 !important;
+}
+
+[data-theme="dark"] .form-infor,
+[data-theme="dark"] .infor-tour-order-id,
+[data-theme="dark"] .infor-tour,
+[data-theme="dark"] .infor-member,
+[data-theme="dark"] .infor-tour-data,
+[data-theme="dark"] .infor-member-data,
+[data-theme="dark"] .infor-price {
+  background-color: #1e293b !important;
+  border-color: #334155 !important;
+}
+
+[data-theme="dark"] .infor-tour-header,
+[data-theme="dark"] .infor-member-header {
+  background-color: #0f172a !important;
+  border-bottom-color: #334155 !important;
+}
+
+[data-theme="dark"] .infor-tour-header-data,
+[data-theme="dark"] .infor-member-header-data,
+[data-theme="dark"] .item-infor-title {
+  color: #94a3b8 !important;
+}
+
+[data-theme="dark"] .infor-tour-data:hover,
+[data-theme="dark"] .infor-member-data:hover {
+  background-color: #273549 !important;
+}
+
+[data-theme="dark"] .button-close {
+  background: #334155;
+  color: #e2e8f0;
+}
+
+[data-theme="dark"] .button-close:hover {
+  background: #475569;
 }

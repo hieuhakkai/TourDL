@@ -1,7 +1,7 @@
 const urlPath = window.location.pathname;
 const tourId = urlPath.split('/').pop();
 async function fetchVoucher(){
-    fetch('http://localhost:8080/api/v1/vouchers')  // Thay bằng URL API thực tế của bạn
+    fetch(`${(window.BACKEND_URL || 'http://localhost:8080')}/api/v1/vouchers`)  // Thay bằng URL API thực tế của bạn
         .then(response => response.json())
         .then(data => {
             // Kiểm tra dữ liệu trả về có hợp lệ không
@@ -55,7 +55,7 @@ document.querySelector('.crudFrom').addEventListener('submit', async (event) => 
     console.log(JSON.stringify(calendarData)); // Kiểm tra dữ liệu trước khi gửi
 
         try {
-        const response = await fetch('http://localhost:8080/api/Calendar/Calendars', {
+        const response = await fetch(`${(window.BACKEND_URL || 'http://localhost:8080')}/api/Calendar/Calendars`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',

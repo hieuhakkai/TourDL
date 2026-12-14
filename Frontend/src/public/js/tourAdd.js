@@ -72,7 +72,7 @@ document.querySelector('.crudFrom').addEventListener('submit', async (event) => 
     console.log(tourData)
 
     try {
-        const response = await fetch('http://localhost:8080/api/v1/tours', {
+        const response = await fetch(`${(window.BACKEND_URL || 'http://localhost:8080')}/api/v1/tours`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',

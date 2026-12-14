@@ -261,26 +261,24 @@ let handleEventChangeSize = () => {
 
 // Hàm xác nhận dữ liệu hợp lệ hay không
 let validatedValue = () => {
-  let inputNames = document.querySelectorAll('.customer__input-name');
-  let inputBirthday = document.querySelectorAll('.customer__input-birthday');
-  let size = inputNames.length - 1;
-  let check = true;
-  let regex =
-    /^[a-zA-ZÀÁÂÃÈÉÊÌÍÒÓÔÕÙÚĂĐĨŨƠàáâãèéêìíòóôõùúăđĩũơƯĂẠẢẤẦẨẪẬẮẰẲẴẶẸẺẼỀỀỂưăạảấầẩẫậắằẳẵặẹẻẽềềểỂếỄỆỈỊỌỎỐỒỔỖỘỚờỞỡỡỤỦỨỪỬỮỰỲỴÝỶỸửữựỲỴÝỶỸ\s]+$/;
-  while (size > -1) {
-    let value = inputNames[size].value;
-    let valueBirthday = inputBirthday[size].value;
+  let visibleRows = document.querySelectorAll(
+    '.customer-info__content.show .item__detail-customer'
+  );
+  if (visibleRows.length === 0) return false;
+  let regex = /^[\p{L}\s.'-]+$/u;
+  for (let row of visibleRows) {
+    let nameInput = row.querySelector('.customer__input-name');
+    let birthdayInput = row.querySelector('.customer__input-birthday');
+    let value = nameInput ? nameInput.value.trim() : '';
+    let valueBirthday = birthdayInput ? birthdayInput.value.trim() : '';
     if (value === '' || valueBirthday === '') {
-      check = false;
-      break;
+      return false;
     }
     if (!regex.test(value)) {
-      check = false;
-      break;
+      return false;
     }
-    size--;
   }
-  return check;
+  return true;
 };
 
 // Hàm lấy số lượng members tham gia

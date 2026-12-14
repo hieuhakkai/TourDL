@@ -10,7 +10,7 @@ const token = params.get('token');
 
 async function changePassword(token, newPassword) {
     try {
-        const respone = await axios.post(`http://localhost:8080/api/User/savePassword`,
+        const respone = await axios.post(`${(window.BACKEND_URL || 'http://localhost:8080')}/api/User/savePassword`,
             {
                 token: token,
                 newPassword: newPassword,

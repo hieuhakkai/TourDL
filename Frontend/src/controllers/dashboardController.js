@@ -7,21 +7,23 @@ let getDashBoard = async (req, res) => {
     },
     withCredentials: true, // Gắn thông tin xác thực
   };
-  const revenue = await axios.get(
-    `http://localhost:8080/api/v1/Revenue/MONTH`
-  );
-  const topTour = await axios.get(
-    `http://localhost:8080/api/v1/TopTour?type=MONTH`
-  );
-  
+  const backendUrl = (
+    process.env.BACKEND_API_URL ||
+    process.env.URL_BACK_END ||
+    'http://localhost:8080'
+  ).replace(/\/+$/, '');
+  const frontendUrl = `http://localhost:${process.env.PORT || 3124}`;
+  const revenue = await axios.get(`${backendUrl}/api/v1/Revenue/MONTH`);
+  const topTour = await axios.get(`${backendUrl}/api/v1/TopTour?type=MONTH`);
+
   const totalAccountCustomer = await axios.get(
-    `http://localhost:8080/api/User/TotalUsers`
+    `${backendUrl}/api/User/TotalUsers`
   );
   const totalTourOrder = await axios.get(
-    `http://localhost:8080/api/v1/TourOrders/TourOrdersByType/MONTH`
+    `${backendUrl}/api/v1/TourOrders/TourOrdersByType/MONTH`
   );
   const topCustomer = await axios.get(
-    `http://localhost:3124/api/v1/users-top?month=3`,
+    `${frontendUrl}/api/v1/users-top?month=3`,
     axiosConfig
   );
 

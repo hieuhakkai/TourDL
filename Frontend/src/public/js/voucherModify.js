@@ -94,7 +94,7 @@ async function updateVoucher(id) {
 
     if (isVoucherValid(type, value)) {
         try {
-            const response = await axios.put(`http://localhost:8080/api/v1/vouchers/${id}`, {
+            const response = await axios.put(`${(window.BACKEND_URL || 'http://localhost:8080')}/api/v1/vouchers/${id}`, {
                 id: id,
                 voucherName: voucherName,
                 value: value,

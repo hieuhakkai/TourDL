@@ -35,7 +35,7 @@ function getFormData() {
 
 // Hàm gửi yêu cầu đăng ký với Axios
 function registerUser(user) {
-    axios.post('http://localhost:8080/api/User/users', user)
+    axios.post(`${(window.BACKEND_URL || 'http://localhost:8080')}/api/User/users`, user)
         .then(response => {
             alert('Đăng ký thành công!');
             console.log(response.data);

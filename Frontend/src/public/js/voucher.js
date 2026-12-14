@@ -19,7 +19,9 @@ function changeTypeVoucher(type) {
 
 // Hàm format ngày
 function formatDate(dateString) {
+  if (!dateString) return 'Không giới hạn';
   const date = new Date(dateString);
+  if (isNaN(date)) return 'Không xác định';
   return date.toLocaleString('vi-VN', {
     year: 'numeric',
     month: '2-digit',
@@ -31,7 +33,7 @@ function formatDate(dateString) {
 async function getVouchers(pageNumber, size, sort) {
   try {
     const response = await axios.get(
-      `http://localhost:8080/api/v1/vouchers/page?pageNumber=${pageNumber}&size=${size}&sort=${sort}`
+      `${(window.BACKEND_URL || 'http://localhost:8080')}/api/v1/vouchers/page?pageNumber=${pageNumber}&size=${size}&sort=${sort}`
     );
     if (response.status === 200) {
       vouchers = response.data.content;
@@ -149,7 +151,9 @@ function countValidVouchers(vouchers) {
   const today = new Date();
   today.setHours(0, 0, 0, 0); // Đặt giờ, phút, giây và mili giây thành 0
   const validVouchers = vouchers.filter(
-    (voucher) => new Date(voucher.expiryDate) >= today && voucher.status === 1
+    (voucher) =>
+      voucher.status === 1 &&
+      (!voucher.expiryDate || new Date(voucher.expiryDate) >= today)
   );
 
   document.querySelector('.valid-voucher').innerHTML = validVouchers.length;
@@ -157,9 +161,14 @@ function countValidVouchers(vouchers) {
 
 // Hàm đếm số lượng voucher hết hạn
 function countExpiredVouchers(vouchers) {
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
   const expiredVouchers = vouchers.filter((voucher) => {
-    const today = new Date();
-    return new Date(voucher.expiryDate) < today && voucher.status === 1;
+    return (
+      voucher.status === 1 &&
+      voucher.expiryDate &&
+      new Date(voucher.expiryDate) < today
+    );
   });
   document.querySelector('.expiry-voucher').innerHTML = expiredVouchers.length;
 }
@@ -167,8 +176,9 @@ function countExpiredVouchers(vouchers) {
 // Hàm kiểm tra voucher hết hạn
 function checkVoucher(expiryDate, status) {
   const today = new Date();
-  const expiry = new Date(expiryDate);
-  return expiry >= today && status === 1
+  today.setHours(0, 0, 0, 0);
+  const isNotExpired = !expiryDate || new Date(expiryDate) >= today;
+  return isNotExpired && status === 1
     ? 'voucher__admin--table--rows'
     : 'voucher__admin--table--rows--disable';
 }

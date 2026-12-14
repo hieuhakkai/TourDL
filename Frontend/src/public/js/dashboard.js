@@ -1,7 +1,7 @@
 async function getTotalOrderByType(type) {
   try {
     const response = await axios.get(
-      `http://localhost:8080/api/v1/TourOrders/TourOrdersByType/${type}`
+      `${(window.BACKEND_URL || 'http://localhost:8080')}/api/v1/TourOrders/TourOrdersByType/${type}`
     );
     if (response.status == 200) {
       document.getElementById('total-tour-order').innerHTML = response.data;
@@ -59,7 +59,7 @@ function getRevenueFromDropdown(type) {
 async function getTopTour(type) {
   try {
     const response = await axios.get(
-      `http://localhost:8080/api/v1/TopTour?type=${type}`
+      `${(window.BACKEND_URL || 'http://localhost:8080')}/api/v1/TopTour?type=${type}`
     );
     if (response.status === 200) {
       const html =
@@ -125,7 +125,7 @@ function chatArtsTourOrderByMonth() {
       },
     },
   });
-  fetch('http://localhost:8080/api/v1/TourOrders/statsbyMonth') // Thay thế URL này bằng API thật
+  fetch(`${(window.BACKEND_URL || 'http://localhost:8080')}/api/v1/TourOrders/statsbyMonth`) // Thay thế URL này bằng API thật
     .then((response) => response.json())
     .then((data) => {
       // 4. Cập nhật dữ liệu cho biểu đồ
@@ -152,7 +152,7 @@ async function charArtsRevenueByType(type, event) {
   try {
     // Gọi API để lấy dữ liệu
     const response = await axios.get(
-      `http://localhost:8080/api/v1/TourOrders/StatsRevenue/${type}`
+      `${(window.BACKEND_URL || 'http://localhost:8080')}/api/v1/TourOrders/StatsRevenue/${type}`
     );
 
     // Trích xuất dữ liệu từ response
@@ -455,7 +455,7 @@ window.onload = function () {
 function chartArtTransport() {
 
   // Lấy dữ liệu từ API
-  fetch('http://localhost:8080/api/v1/StasTransportUsed')
+  fetch(`${(window.BACKEND_URL || 'http://localhost:8080')}/api/v1/StasTransportUsed`)
     .then(response => response.json())
     .then(data => {
       const dailyUsage = {};

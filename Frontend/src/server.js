@@ -24,6 +24,17 @@ app.use(cookieParser(process.env.COOKIE_SIGNED));
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
 
+// Dynamic runtime config for client-side scripts
+app.get('/js/env-config.js', (req, res) => {
+  res.type('application/javascript');
+  const backendUrl = (
+    process.env.PUBLIC_BACKEND_URL ||
+    process.env.URL_BACK_END ||
+    'http://localhost:8080'
+  ).replace(/\/+$/, '');
+  res.send(`window.BACKEND_URL = ${JSON.stringify(backendUrl)};`);
+});
+
 // Config view
 configViewEngine(app);
 

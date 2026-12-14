@@ -5,7 +5,7 @@ document.getElementById("calendarId").value= CalendarId;
 // Hàm lấy thông tin tour từ API
 async function getCalendarById(id) {
     try {
-        const response = await axios.get(`http://localhost:8080/api/Calendar/Calendars/id/${id}`);
+        const response = await axios.get(`${(window.BACKEND_URL || 'http://localhost:8080')}/api/Calendar/Calendars/id/${id}`);
         if (response.status === 200) {
             const calendar = response.data;
             const dateStart = calendar.calendarStartDate.split('T')[0];
@@ -46,7 +46,7 @@ document.querySelector('.crudFrom').addEventListener('submit', async (event) => 
     console.log(JSON.stringify(calendarData)); // Kiểm tra dữ liệu trước khi gửi
 
         try {
-        const response = await fetch(`http://localhost:8080/api/Calendar/Calendars/${CalendarId}`, {
+        const response = await fetch(`${(window.BACKEND_URL || 'http://localhost:8080')}/api/Calendar/Calendars/${CalendarId}`, {
             method: 'PUT',
             headers: {
                 'Content-Type': 'application/json',

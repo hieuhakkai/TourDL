@@ -49,32 +49,59 @@ TourDL/
 
 ### Cách 1: Sử dụng Docker Compose (Khuyến nghị)
 
-Toàn bộ dịch vụ (MySQL, Backend, Frontend) đã được đóng gói sẵn sàng.
+Toàn bộ dịch vụ (MySQL, Backend, Frontend) đã được đóng gói sẵn sàng trong [`compose.yaml`](./compose.yaml).
 
+#### Yêu cầu môi trường
+- **Docker** và **Docker Compose v2** (Docker Desktop trên Windows/macOS hoặc Docker Engine + Compose plugin trên Linux).
+- Các cổng mặc định trên máy host cần trống: `3124` (Frontend), `8080` (Backend), `3307` (MySQL).
+
+#### Các bước thực hiện
 1. **Clone repository về máy**:
    ```bash
    git clone https://github.com/hieuhakkai/TourDL.git
    cd TourDL
    ```
 
-2. **Khởi chạy hệ thống**:
+2. **Cấu hình biến môi trường** *(tùy chọn — nếu không tạo `.env`, hệ thống sẽ dùng giá trị mặc định trong `compose.yaml`)*:
+   ```bash
+   cp .env.example .env
+   ```
+   *(Trên Windows PowerShell: `Copy-Item .env.example .env`)*
+
+3. **Build và khởi chạy toàn bộ hệ thống**:
    ```bash
    docker compose up --build -d
    ```
 
-3. **Truy cập ứng dụng**:
-   - **Frontend (Giao diện người dùng):** [http://localhost:3124](http://localhost:3124)
-   - **Backend API:** [http://localhost:8080](http://localhost:8080)
-   - **MySQL Server:** `localhost:3307` (database: `tourdlhdv`)
-
-4. **Xem logs hoặc dừng dịch vụ**:
+4. **Kiểm tra trạng thái các container và xem log**:
    ```bash
-   # Xem log frontend
-   docker compose logs -f frontend
+   # Xem trạng thái container (mysql phải ở trạng thái healthy)
+   docker compose ps
 
-   # Dừng tất cả container
-   docker compose down
+   # Xem log từng dịch vụ (frontend / backend / mysql)
+   docker compose logs -f
+   docker compose logs -f backend
    ```
+
+5. **Địa chỉ truy cập các dịch vụ**:
+   - **Frontend (Khách hàng & Admin):** [http://localhost:3124](http://localhost:3124)
+   - **Backend API:** [http://localhost:8080](http://localhost:8080)
+   - **MySQL Server:** `localhost:3307` (database: `tourdlhdv`, tự động nạp dữ liệu từ `Access/database_HDV.sql` khi khởi tạo lần đầu)
+
+6. **Dừng hệ thống**:
+   ```bash
+   # Dừng và gỡ container (giữ lại dữ liệu database)
+   docker compose down
+
+   # Dừng và xóa luôn volume dữ liệu MySQL (nếu muốn reset DB từ đầu)
+   docker compose down -v
+   ```
+
+---
+
+### Hiện trạng triển khai công khai
+- **Repository chính thức:** [https://github.com/hieuhakkai/TourDL](https://github.com/hieuhakkai/TourDL)
+- **Trạng thái triển khai:** **Chưa có bản triển khai công khai** (hiện tại hệ thống chạy cục bộ qua Docker Compose hoặc môi trường Local Dev).
 
 ---
 

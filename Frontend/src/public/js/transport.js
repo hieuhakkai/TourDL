@@ -1,4 +1,4 @@
-const apiUrl = 'http://localhost:8080/api/v1/transports';
+const apiUrl = `${(window.BACKEND_URL || 'http://localhost:8080')}/api/v1/transports`;
 
 // Hàm gọi API để lấy dữ liệu
 const fetchTransports = async () => {

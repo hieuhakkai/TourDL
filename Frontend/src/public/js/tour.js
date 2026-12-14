@@ -15,12 +15,12 @@ prev.addEventListener("click", prePage);
 // Hàm lấy tổng số tour và cập nhật giao diện
 async function totalTour() {
     try {
-        const response = await axios.get("http://localhost:8080/api/v1/tours/total");
+        const response = await axios.get(`${(window.BACKEND_URL || 'http://localhost:8080')}/api/v1/tours/total`);
         if (response.status === 200) {
             document.querySelector(".total-tour").innerHTML = response.data;
         }
 
-        const response2 = await axios.get("http://localhost:8080/api/v1/tours/totalType");
+        const response2 = await axios.get(`${(window.BACKEND_URL || 'http://localhost:8080')}/api/v1/tours/totalType`);
         if (response2.status === 200) {
             document.querySelector(".total-tk").innerHTML = response2.data[0];
             document.querySelector(".total-tc").innerHTML = response2.data[1];
@@ -35,7 +35,7 @@ async function totalTour() {
 // Hàm tải danh sách tour từ API
 async function getTours() {
     try {
-        const response = await axios.get(`http://localhost:8080/api/v1/tours/admin/page?page=${page}&size=${size}`);
+        const response = await axios.get(`${(window.BACKEND_URL || 'http://localhost:8080')}/api/v1/tours/admin/page?page=${page}&size=${size}`);
         if (response.status === 200) {
             tours = response.data.content;
             totalPages = response.data.totalPages;  // Cập nhật tổng số trang
@@ -150,7 +150,7 @@ btnDetail.addEventListener('click', () => {
 // Hàm xóa tour
 async function deleteTour(tourId) {
     try {
-        const response = await axios.delete(`http://localhost:8080/api/v1/tours/${tourId}`);
+        const response = await axios.delete(`${(window.BACKEND_URL || 'http://localhost:8080')}/api/v1/tours/${tourId}`);
         if (response.status === 204) {
             alert('Xóa tour thành công!');
             getTours(); // Tải lại danh sách tour sau khi xóa

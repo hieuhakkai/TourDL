@@ -88,7 +88,7 @@ async function getUTorByID(userId, tourOrderId) {
 
     try {
         orderInfor.innerHTML = "<p class='loading'>Đang tải dữ liệu...</p>";
-        const response = await axios.get(`http://localhost:8080/api/v1/orders/utos-by-order?userId=${userId}&orderId=${tourOrderId}`);
+        const response = await axios.get(`${(window.BACKEND_URL || 'http://localhost:8080')}/api/v1/orders/utos-by-order?userId=${userId}&orderId=${tourOrderId}`);
 
         if (response.status === 200 && response.data) {
             uto = response.data;
@@ -218,7 +218,7 @@ function renderButton(status) {
 
 async function updateStatusOrder (userId, tourOrderId,status){
     try {
-        const response = await axios.put(`http://localhost:8080/api/v1/orders?userId=${userId}&orderId=${tourOrderId}&status=${status}`)
+        const response = await axios.put(`${(window.BACKEND_URL || 'http://localhost:8080')}/api/v1/orders?userId=${userId}&orderId=${tourOrderId}&status=${status}`)
         if(response.status == 200){
             alert("Cập nhật trạng thái thành công")
              window.location.href ="/admin-order"

@@ -7,7 +7,7 @@ const pageSize = 10; // Số người dùng mỗi trang
  */
 async function getCustomer() {
   try {
-    const response = await axios.get('http://localhost:8080/api/User/users');
+    const response = await axios.get(`${(window.BACKEND_URL || 'http://localhost:8080')}/api/User/users`);
     if (response.status === 200) {
       allUsers = response.data;
       updateReport(allUsers); // Cập nhật báo cáo
@@ -178,7 +178,7 @@ async function lockUser(userId) {
     }
 
     const response = await axios.put(
-      `http://localhost:8080/api/User/lock/${userId}`
+      `${(window.BACKEND_URL || 'http://localhost:8080')}/api/User/lock/${userId}`
     );
 
     if (response.status === 200) {
@@ -244,7 +244,7 @@ async function refreshUser(userId) {
     }
 
     const response = await axios.put(
-      `http://localhost:8080/api/User/refresh/${userId}`
+      `${(window.BACKEND_URL || 'http://localhost:8080')}/api/User/refresh/${userId}`
     );
 
     if (response.status === 200) {

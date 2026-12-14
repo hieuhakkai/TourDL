@@ -40,7 +40,7 @@ async function fetchProvinces() {
 // Hàm lấy thông tin tour từ API
 async function getTourById(id) {
     try {
-        const response = await axios.get(`http://localhost:8080/api/v1/tours/tour/${id}`);
+        const response = await axios.get(`${(window.BACKEND_URL || 'http://localhost:8080')}/api/v1/tours/tour/${id}`);
         if (response.status === 200) {
             const tour = response.data;
 
@@ -116,7 +116,7 @@ async function updateTour(id) {
     };
 
     try {
-        const response = await axios.put(`http://localhost:8080/api/v1/tours/tour/${id}`, updatedTour);
+        const response = await axios.put(`${(window.BACKEND_URL || 'http://localhost:8080')}/api/v1/tours/tour/${id}`, updatedTour);
         if (response.status === 200) {
             alert("Tour đã được cập nhật thành công!");
             window.location.href = '/tour';  // Chuyển hướng về danh sách tour

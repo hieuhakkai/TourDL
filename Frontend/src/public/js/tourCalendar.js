@@ -18,7 +18,7 @@ function formatDate(dateString) {
 async function getCalendars(tourId) {
   try {
     const response = await axios.get(
-      `http://localhost:8080/api/Calendar/Calendars/${tourId}`
+      `${(window.BACKEND_URL || 'http://localhost:8080')}/api/Calendar/Calendars/${tourId}`
     );
     if (response.status === 200) {
       calendars = response.data;
@@ -91,7 +91,7 @@ function handleModifyCalendar() {
 async function deleteCalendar(calendarId) {
   try {
     const response = await axios.delete(
-      `http://localhost:8080/api/Calendar/Calendar/${calendarId}`
+      `${(window.BACKEND_URL || 'http://localhost:8080')}/api/Calendar/Calendar/${calendarId}`
     );
     if (response.status === 200) {
       alert('Xóa lịch tour thành công!');

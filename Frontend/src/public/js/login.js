@@ -29,7 +29,7 @@ document
 
     try {
       const response = await axios.post(
-        'http://localhost:8080/api/auth/login',
+        `${(window.BACKEND_URL || 'http://localhost:8080')}/api/auth/login`,
         loginData
       );
 
@@ -114,7 +114,7 @@ async function resetPassword() {
   if (email && email.trim().length > 0) {
     try {
       const respone = await axios.post(
-        `http://localhost:8080/api/User/resetPassword?email=${encodeURIComponent(email.trim())}`
+        `${(window.BACKEND_URL || 'http://localhost:8080')}/api/User/resetPassword?email=${encodeURIComponent(email.trim())}`
       );
       if (respone.status == 200) {
         alert(respone.data.message || 'Yêu cầu đặt lại mật khẩu đã được gửi!');

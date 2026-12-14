@@ -3,7 +3,7 @@ const urlPath = window.location.pathname;
 const tourId = urlPath.split('/').pop(); // Lấy ID từ URL
 async function checkTourDetail(id){
     try{ 
-        const response  = await axios.get(`http://localhost:8080/api/TourDetail/TourDetail/exist/${id}`);
+        const response  = await axios.get(`${(window.BACKEND_URL || 'http://localhost:8080')}/api/TourDetail/TourDetail/exist/${id}`);
             if(response.status==200){
                 return response.data;
             }else{
@@ -21,7 +21,7 @@ async function checkTourDetail(id){
 // Hàm lấy thông tin tour từ API
 async function getTourDetailById(id) {
     try {
-        const response = await axios.get(`http://localhost:8080/api/TourDetail/TourDetails/${id}`);
+        const response = await axios.get(`${(window.BACKEND_URL || 'http://localhost:8080')}/api/TourDetail/TourDetails/${id}`);
         if (response.status === 200) {
             const tour = response.data;
 
@@ -64,7 +64,7 @@ async function updateTour() {
     };
 
     try {
-        const response = await axios.put(`http://localhost:8080/api/TourDetail/TourDetails`, updatedTour);
+        const response = await axios.put(`${(window.BACKEND_URL || 'http://localhost:8080')}/api/TourDetail/TourDetails`, updatedTour);
         if (response.status === 200) {
             alert("Tour Detail đã được cập nhật thành công!");
             window.location.href = '/tour';  // Chuyển hướng về danh sách tour
@@ -100,7 +100,7 @@ async function updateTourv2() {
     };
 
     try {
-        const response = await axios.post(`http://localhost:8080/api/TourDetail/TourDetail`, updatedTour);
+        const response = await axios.post(`${(window.BACKEND_URL || 'http://localhost:8080')}/api/TourDetail/TourDetail`, updatedTour);
         if (response.status === 200) {
             alert("Tour Detail đã được cập nhật thành công!");
             window.location.href = '/tour';  // Chuyển hướng về danh sách tour

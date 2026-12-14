@@ -40,7 +40,7 @@ function formatScientificNumber(number) {
 // Lấy tổng số lượng đơn theo trạng thái
 async function getUserTourOrdersQuantity(status) {
     try {
-        const response = await axios.get(`http://localhost:8080/api/v1/orders?pageNumber=1&size=1&status=${status}`);
+        const response = await axios.get(`${(window.BACKEND_URL || 'http://localhost:8080')}/api/v1/orders?pageNumber=1&size=1&status=${status}`);
         if (response.status === 200) {
             const totalElements = response.data.totalElements || 0;
             if (status === 0) quantityPending.textContent = totalElements;
@@ -57,7 +57,7 @@ async function getUserTourOrdersQuantity(status) {
 // Lấy dữ liệu đơn hàng theo trạng thái và trang
 async function getUserTourOrders(pageNumber, status) {
     try {
-        const response = await axios.get(`http://localhost:8080/api/v1/orders?pageNumber=${pageNumber}&size=${pageSize}&status=${status}`);
+        const response = await axios.get(`${(window.BACKEND_URL || 'http://localhost:8080')}/api/v1/orders?pageNumber=${pageNumber}&size=${pageSize}&status=${status}`);
         if (response.status === 200) {
             const data = response.data.content || [];
             totalPages = response.data.totalPages || 0;
