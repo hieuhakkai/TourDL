@@ -1,5 +1,5 @@
 // Hero Slider JavaScript
-document.addEventListener('DOMContentLoaded', () => {
+function initHeroSlider() {
   const sliderSection = document.getElementById('heroSlider');
   if (!sliderSection) return;
 
@@ -70,9 +70,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // Pause autoplay on mouse hover, resume on mouse leave
-  sliderSection.addEventListener('mouseenter', stopAutoplay);
-  sliderSection.addEventListener('mouseleave', startAutoplay);
+  // Keep autoplay running continuously on fullscreen hero banner
+  // (Clicking arrows/dots resets the timer via startAutoplay)
 
   // 4. Arrow Navigation
   if (nextBtn) {
@@ -156,4 +155,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Start autoplay immediately on page load
   startAutoplay();
-});
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initHeroSlider);
+} else {
+  initHeroSlider();
+}
