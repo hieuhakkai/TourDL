@@ -5,7 +5,7 @@ const tourId = urlPath.split('/').pop(); // Lấy ID từ URL
 // Hàm lấy tỉnh thành
 async function fetchProvinces() {
     try {
-        const response = await fetch('http://localhost:3124/api/v1/provinces'); // URL API trả về dữ liệu tỉnh thành
+        const response = await fetch('/api/v1/provinces'); // URL API trả về dữ liệu tỉnh thành
         const data = await response.json();
 
         // Kiểm tra dữ liệu trả về có hợp lệ không

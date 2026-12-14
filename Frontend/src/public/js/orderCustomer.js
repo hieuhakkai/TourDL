@@ -1,7 +1,7 @@
 let resAPIInfo = async () => {
   try {
     let userId = sessionStorage.getItem('userID');
-    let res = await axios.get(`http://localhost:3124/api/v1/users/${userId}`);
+    let res = await axios.get(`/api/v1/users/${userId}`);
     return res.data.data;
   } catch (error) {
     alert('Lỗi call api');

@@ -70,7 +70,7 @@ let tourId = extractVoucherIdFromUrl(window.location.pathname);
 async function fetchTourDetail(tourID) {
   try {
     const response = await axios.get(
-      `http://localhost:3124/api/v1/tours/${tourID}`
+      `/api/v1/tours/${tourID}`
     );
     if (response.status == 200) {
       const tour = response.data.data;

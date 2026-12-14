@@ -287,7 +287,7 @@ let resProvinces = async () => {
   try {
     let res = await axios.get(
       // `https://vn-public-apis.fpo.vn/provinces/getAll?limit=-1`
-      `http://localhost:3124/api/v1/provinces`
+      `/api/v1/provinces`
     );
     return {
       status: 0,

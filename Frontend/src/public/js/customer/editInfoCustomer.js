@@ -40,7 +40,7 @@ let validatedValue = () => {
 let handleUpdateInfo = async () => {
   let userId = sessionStorage.getItem('userID');
   try {
-    let res = await axios.put(`http://localhost:3124/api/v1/users/${userId}`, {
+    let res = await axios.put(`/api/v1/users/${userId}`, {
       email: inputEmail.value,
       phoneNumber: inputPhoneNumber.value,
       address: inputAddress.value,

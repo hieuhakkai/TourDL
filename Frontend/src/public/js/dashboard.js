@@ -277,7 +277,7 @@ const getCustomerChangeMonth = async (e) => {
   let res = null;
   try {
     res = await axios.get(
-      `http://localhost:3124/api/v1/users-top?month=${option}`
+      `/api/v1/users-top?month=${option}`
     );
   } catch (error) {
     console.log(error);
@@ -321,7 +321,7 @@ customerButton.forEach((button) => {
 // ----Chart
 // Hàm vẽ biểu đồ cho khách hàng
 async function chartArtTopToup() {
-  const urlApi = 'http://localhost:3124/api/v1/tours?option=customer';
+  const urlApi = '/api/v1/tours?option=customer';
   const response = await fetch(urlApi);
   const data = await response.json();
 
@@ -385,7 +385,7 @@ async function chartArtTopToup() {
 
 // Hàm vẽ biểu đồ cho loại tour
 async function chartArtTourHas() {
-  const urlApi = 'http://localhost:3124/api/v1/tours?option=typeTour';
+  const urlApi = '/api/v1/tours?option=typeTour';
   const response = await fetch(urlApi);
   const data = await response.json();
 
