@@ -102,7 +102,7 @@ Toàn bộ dịch vụ (MySQL, Backend, Frontend) đã được đóng gói sẵ
 ### Hiện trạng triển khai công khai
 - **Repository chính thức:** [https://github.com/hieuhakkai/TourDL](https://github.com/hieuhakkai/TourDL)
 - **Trạng thái triển khai:** **Đã triển khai công khai trên Railway**
-  - **Website (Frontend - Khách hàng & Quản trị):** [https://cooperative-friendship-production-dc7fe89f.up.railway.app](https://cooperative-friendship-production-dc7fe89f.up.railway.app)
+  - **Website (Frontend - Khách hàng & Quản trị):** [https://3tv-travel.up.railway.app](https://3tv-travel.up.railway.app)
   - **Backend API (Spring Boot):** [https://tourdl-production.up.railway.app](https://tourdl-production.up.railway.app)
 
 ---
