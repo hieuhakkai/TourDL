@@ -11,8 +11,8 @@ public class WebConfig implements WebMvcConfigurer {
 	public void addCorsMappings(CorsRegistry registry) {
 		// Cho phép yêu cầu từ localhost:3124 (hoặc frontend của bạn)
 		registry.addMapping("/**") // Cấu hình cho tất cả các endpoint
-				.allowedOrigins("http://localhost:3124") // Địa chỉ frontend
-				.allowedMethods("GET", "POST", "PUT", "DELETE") // Các phương thức HTTP cho phép
+				.allowedOriginPatterns("*") // Cho phép localhost và các domain triển khai công khai
+				.allowedMethods("GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS") // Các phương thức HTTP cho phép
 				.allowedHeaders("*") // Cho phép tất cả các header
 				.allowCredentials(true); // Cho phép cookie trong CORS
 	}
