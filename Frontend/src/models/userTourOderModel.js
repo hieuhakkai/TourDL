@@ -33,7 +33,8 @@ module.exports = (sequelize, DataTypes) => {
       },
       status: {
         type: DataTypes.INTEGER,
-        allowNull: true,
+        allowNull: false,
+        defaultValue: 0,
       },
       tour_start_date: {
         type: DataTypes.DATE,

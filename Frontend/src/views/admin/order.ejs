@@ -19,40 +19,40 @@
         <%- include('./menuBar.ejs') %>
             <div class="order-admin">
                 <div class="order-admin-overview">
-                    <div class="overview-pendding">
+                    <div class="overview-pendding" data-status="0">
                         <!-- Hien thi don Dang cho xu ly -->
                         <div class="pending-title-icon">
                             <div class="pending-title">Đang chờ xử lý</div>
                             <div class="pending-icon"><i class="fa-solid fa-hourglass-half" style="color: #74C0FC;"></i>
                             </div>
                         </div>
-                        <div class="pending-value"></div>
+                        <div class="pending-value">0</div>
                     </div>
-                    <div class="overview-pendding">
-                        <!-- Hien thi don Dang cho xu ly -->
+                    <div class="overview-pendding" data-status="1">
+                        <!-- Hien thi don Da tiep nhan -->
                         <div class="pending-title-icon">
                             <div class="received-title">Đã tiếp nhận</div>
                             <div class="received-icon"><i class="fa-solid fa-paper-plane" style="color: #FFD43B;"></i>
                             </div>
                         </div>
-                        <div class="received-value"></div>
+                        <div class="received-value">0</div>
                     </div>
-                    <div class="overview-pendding">
-                        <!-- Hien thi don Dang cho xu ly -->
+                    <div class="overview-pendding" data-status="2">
+                        <!-- Hien thi don Da hoan thanh -->
                         <div class="pending-title-icon">
                             <div class="completed-title">Đã hoàn thành</div>
                             <div class="completed-icon"><i class="fa-solid fa-circle-check" style="color: #63E6BE;"></i>
                             </div>
                         </div>
-                        <div class="completed-value"></div>
+                        <div class="completed-value">0</div>
                     </div>
-                    <div class="overview-pendding">
-                        <!-- Hien thi don Dang cho xu ly -->
+                    <div class="overview-pendding" data-status="-1">
+                        <!-- Hien thi don Da huy -->
                         <div class="pending-title-icon">
                             <div class="canceled-title">Đã hủy</div>
                             <div class="canceled-icon"><i class="fa-solid fa-ban" style="color: #e13737;"></i></div>
                         </div>
-                        <div class="canceled-value"></div>
+                        <div class="canceled-value">0</div>
                     </div>
                 </div>
                 <div class='order__admin--function'>
@@ -62,17 +62,17 @@
                     </div>
                     <div class='box__action--button'>
                         <span class='box__action--title'>Xem đơn</span>
-                        <button class='action__button action__pendding' data-link="/voucher/add">
-                            <i class="fa-solid fa-hourglass-half" style="color: #ffffff;"></i> Đang chờ
+                        <button type="button" class='action__button action__pendding active' data-status="0">
+                            <i class="fa-solid fa-hourglass-half"></i> Đang chờ
                         </button>
-                        <button class='action__button action__received' data-link="/voucher/modify">
-                            <i class="fa-solid fa-pen-to-square"></i> Đã tiếp nhận
+                        <button type="button" class='action__button action__received' data-status="1">
+                            <i class="fa-solid fa-paper-plane"></i> Đã tiếp nhận
                         </button>
-                        <button class='action__button action__completed'>
-                            <i class="fa-solid fa-lock"></i> Hoàn thành
+                        <button type="button" class='action__button action__completed' data-status="2">
+                            <i class="fa-solid fa-circle-check"></i> Hoàn thành
                         </button>
-                        <button class='action__button action__canceled'>
-                            <i class="fa-solid fa-arrows-rotate"></i> Đã hủy
+                        <button type="button" class='action__button action__canceled' data-status="-1">
+                            <i class="fa-solid fa-ban"></i> Đã hủy
                         </button>
                     </div>
                 </div>
@@ -86,13 +86,7 @@
                         <div class="table-header-data">Thao tác</div>
                     </div>
                     <div class="table-row-data">
-                        <div class="table-row">
-                            <div class="table-data">1</div>
-                            <div class="table-data">1</div>
-                            <div class="table-data">1</div>
-                            <div class="table-data">1</div>
-                            <div class="table-data"><button class="table-data-view"></button></div>
-                        </div>
+                        <div class="table-empty-row">Đang tải dữ liệu...</div>
                     </div>
                     <div class="pagination">
                         <!-- Noi hien thi nut phan trang  -->

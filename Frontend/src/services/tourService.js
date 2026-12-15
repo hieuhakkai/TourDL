@@ -220,6 +220,7 @@ let createTourOrder = (data) => {
           tour_id: data.tourId,
           userTourOrder: {
             user_Id: data.userTourOrder.user_Id,
+            status: 0,
             tour_start_date: new Date(data.userTourOrder.tour_start_date),
           },
           members: data.members,

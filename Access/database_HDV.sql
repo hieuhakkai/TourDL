@@ -166,7 +166,8 @@ DROP TABLE IF EXISTS `user_tour_order`;
 CREATE TABLE `user_tour_order` (
   `user_Id` int unsigned NOT NULL,
   `tour_order_Id` int unsigned NOT NULL,
-  `status` varchar(30) DEFAULT NULL,
+  `status` int NOT NULL DEFAULT '0',
+  `tour_start_date` datetime(6) DEFAULT NULL,
   PRIMARY KEY (`user_Id`,`tour_order_Id`),
   KEY `tourOrderId` (`tour_order_Id`),
   CONSTRAINT `user_tour_order_ibfk_1` FOREIGN KEY (`user_Id`) REFERENCES `user` (`id`),

@@ -3,22 +3,31 @@ let pageCurrent = 1; // Trang hiện tại
 let pageSize = 10; // Số mục mỗi trang
 let totalPages = 0; // Tổng số trang
 let currentStatus = 0; // Trạng thái hiện tại: 0 - Chờ xử lý
-let utos = []
+let utos = [];
+
 // DOM Elements
 const quantityPending = document.querySelector(".pending-value");
 const quantityReceived = document.querySelector(".received-value");
 const quantityCompleted = document.querySelector(".completed-value");
 const quantityCanceled = document.querySelector(".canceled-value");
-const btnPending = document.querySelector(".action__pendding");
-const btnReceived = document.querySelector(".action__received");
-const btnCompleted = document.querySelector(".action__completed");
-const btnCanceled = document.querySelector(".action__canceled");
+const statusButtons = document.querySelectorAll(".box__action--button .action__button");
+const overviewCards = document.querySelectorAll(".overview-pendding[data-status]");
 const tableData = document.querySelector(".table-row-data");
 const paginationContainer = document.querySelector(".pagination");
+const searchInput = document.querySelector(".action__search--text");
+
+const STATUS_LABELS = {
+    0: "Đang chờ xử lý",
+    1: "Đã tiếp nhận",
+    2: "Đã hoàn thành",
+    "-1": "Đã hủy",
+};
 
 // Định dạng ngày
 function formatDate(dateString) {
+    if (!dateString) return "Không xác định";
     const date = new Date(dateString);
+    if (isNaN(date.getTime())) return "Không xác định";
     return date.toLocaleString('vi-VN', {
         year: 'numeric',
         month: '2-digit',
@@ -32,9 +41,30 @@ function formatDate(dateString) {
 
 // Định dạng số
 function formatScientificNumber(number) {
-    return Number(number).toLocaleString('en-US', {
+    return Number(number || 0).toLocaleString('en-US', {
         maximumFractionDigits: 0,
     });
+}
+
+// Cập nhật trạng thái active cho nút lọc và thẻ tổng quan
+function updateActiveStatusUI(status) {
+    statusButtons.forEach((btn) => {
+        const btnStatus = parseInt(btn.getAttribute("data-status"), 10);
+        btn.classList.toggle("active", btnStatus === status);
+    });
+    overviewCards.forEach((card) => {
+        const cardStatus = parseInt(card.getAttribute("data-status"), 10);
+        card.classList.toggle("active", cardStatus === status);
+    });
+}
+
+// Chuyển trạng thái đang xem
+function selectStatus(status) {
+    currentStatus = status;
+    pageCurrent = 1;
+    if (searchInput) searchInput.value = "";
+    updateActiveStatusUI(status);
+    getUserTourOrders(1, currentStatus);
 }
 
 // Lấy tổng số lượng đơn theo trạng thái
@@ -43,66 +73,67 @@ async function getUserTourOrdersQuantity(status) {
         const response = await axios.get(`${(window.BACKEND_URL || 'http://localhost:8080')}/api/v1/orders?pageNumber=1&size=1&status=${status}`);
         if (response.status === 200) {
             const totalElements = response.data.totalElements || 0;
-            if (status === 0) quantityPending.textContent = totalElements;
-            if (status === 1) quantityReceived.textContent = totalElements;
-            if (status === 2) quantityCompleted.textContent = totalElements;
-            if (status === -1) quantityCanceled.textContent = totalElements;
+            if (status === 0 && quantityPending) quantityPending.textContent = totalElements;
+            if (status === 1 && quantityReceived) quantityReceived.textContent = totalElements;
+            if (status === 2 && quantityCompleted) quantityCompleted.textContent = totalElements;
+            if (status === -1 && quantityCanceled) quantityCanceled.textContent = totalElements;
         }
     } catch (error) {
         console.error("Lỗi khi lấy tổng số lượng:", error.response || error.message);
-        alert("Không thể lấy tổng số lượng đơn hàng. Vui lòng thử lại!");
     }
 }
 
 // Lấy dữ liệu đơn hàng theo trạng thái và trang
 async function getUserTourOrders(pageNumber, status) {
     try {
+        tableData.innerHTML = `<div class="table-empty-row">Đang tải dữ liệu...</div>`;
         const response = await axios.get(`${(window.BACKEND_URL || 'http://localhost:8080')}/api/v1/orders?pageNumber=${pageNumber}&size=${pageSize}&status=${status}`);
         if (response.status === 200) {
             const data = response.data.content || [];
             totalPages = response.data.totalPages || 0;
-            utos = data
+            pageCurrent = pageNumber;
+            utos = data;
             renderData(data);
             renderPagination(pageNumber, totalPages);
         }
     } catch (error) {
         console.error("Lỗi khi lấy đơn hàng:", error.response || error.message);
-        alert("Không thể lấy dữ liệu đơn hàng. Vui lòng thử lại!");
+        tableData.innerHTML = `<div class="table-empty-row">Không thể tải dữ liệu đơn hàng. Vui lòng thử lại!</div>`;
     }
 }
 
 // Hiển thị dữ liệu trong bảng
 function renderData(orders) {
+    const statusLabel = STATUS_LABELS[String(currentStatus)] || "";
     const html = orders.length > 0
         ? orders.map((item) => `
             <div class="table-row">
-                <div class="table-data" id="user_id">${item.id.userId}</div>
-                <div class="table-data" id="order_id">${item.id.tourOrderId}</div>
-                <div class="table-data" >${item.tourOrder.tour.tourId}</div>
-                <div class="table-data">${formatDate(item.tourOrder.orderDate)}</div>
-                <div class="table-data">${formatScientificNumber(item.tourOrder.totalPrice)}</div>
+                <div class="table-data" id="user_id">${item?.id?.userId ?? "N/A"}</div>
+                <div class="table-data" id="order_id">#${item?.id?.tourOrderId ?? "N/A"}</div>
+                <div class="table-data">${item?.tourOrder?.tour?.tourId || "N/A"}</div>
+                <div class="table-data">${formatDate(item?.tourOrder?.orderDate)}</div>
+                <div class="table-data">${formatScientificNumber(item?.tourOrder?.totalPrice)} đ</div>
                 <div class="table-data">
-                    <button class="table-data-view" value='{"userId": "${item.id.userId}", "tourOrderId": "${item.id.tourOrderId}"}'
->
+                    <button class="table-data-view" value='{"userId": "${item?.id?.userId}", "tourOrderId": "${item?.id?.tourOrderId}"}'>
                         <i class="fa-solid fa-eye"></i> Xem
                     </button>
                 </div>
             </div>`).join("")
         : `
-            <div class="table-row">
-                <div class="table-data">Không có dữ liệu</div>
-                <div class="table-data">Không có dữ liệu</div>
-                <div class="table-data">Không có dữ liệu</div>
-                <div class="table-data">Không có dữ liệu</div>
-                <div class="table-data">Không có dữ liệu</div>
-                <div class="table-data">Không có dữ liệu</div>
+            <div class="table-empty-row">
+                Không có đơn hàng nào ở trạng thái "${statusLabel}"
             </div>`;
     tableData.innerHTML = html;
-    attachViewEvents()
+    attachViewEvents();
 }
 
 // Hiển thị phân trang
 function renderPagination(currentPage, totalPages) {
+    if (!totalPages || totalPages <= 0) {
+        paginationContainer.innerHTML = "";
+        return;
+    }
+
     const paginationItems = [];
 
     if (totalPages <= 7) {
@@ -118,105 +149,108 @@ function renderPagination(currentPage, totalPages) {
     // Tạo HTML cho phân trang
     let pageHtml = `
         <div class="page-item">
-            <button class="prev-page ${currentPage === 1 ? "disabled" : ""}">Trước</button>`;
+            <button class="prev-page ${currentPage === 1 ? "disabled" : ""}" ${currentPage === 1 ? "disabled" : ""}>Trước</button>`;
     paginationItems.forEach((item) => {
         if (item === "...") {
             pageHtml += `<span class="dots">${item}</span>`;
         } else {
             pageHtml += `
-                <button class="page-numbers ${item === currentPage ? "page-number-active" : ""}" data-page="${item}">
+                <button class="page-numbers ${item === currentPage ? "page-number-active active" : ""}" data-page="${item}">
                     ${item}
                 </button>`;
         }
     });
     pageHtml += `
-            <button class="next-page ${currentPage === totalPages ? "disabled" : ""}">Tiếp</button>
+            <button class="next-page ${currentPage >= totalPages ? "disabled" : ""}" ${currentPage >= totalPages ? "disabled" : ""}>Tiếp</button>
         </div>`;
 
     paginationContainer.innerHTML = pageHtml;
 
     // Gắn sự kiện cho phân trang
     document.querySelector(".prev-page").addEventListener("click", () => {
-        if (currentPage > 1){ 
-            pageCurrent = currentPage - 1; 
-            currentPage -= 1
-            getUserTourOrders(currentPage, currentStatus)
-        };
+        if (currentPage > 1) {
+            pageCurrent = currentPage - 1;
+            getUserTourOrders(pageCurrent, currentStatus);
+        }
     });
     document.querySelector(".next-page").addEventListener("click", () => {
         if (currentPage < totalPages) {
-            pageCurrent = currentPage + 1; 
-            currentPage += 1
-            getUserTourOrders(++currentPage, currentStatus)
-        };
+            pageCurrent = currentPage + 1;
+            getUserTourOrders(pageCurrent, currentStatus);
+        }
     });
     document.querySelectorAll(".page-numbers").forEach((button) => {
         button.addEventListener("click", (e) => {
-            const selectedPage = parseInt(e.target.getAttribute("data-page"));
-            currentPage = selectedPage; // Cập nhật currentPage
-            pageCurrent = currentPage
+            const selectedPage = parseInt(e.target.getAttribute("data-page"), 10);
+            pageCurrent = selectedPage;
             getUserTourOrders(selectedPage, currentStatus);
         });
     });
 }
 
-// Xử lý sự kiện nút trạng thái
-btnPending.addEventListener("click", () => {
-    currentStatus = 0;
-    getUserTourOrders(1, currentStatus);
+// Xử lý sự kiện nút trạng thái & thẻ tổng quan
+statusButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+        const status = parseInt(btn.getAttribute("data-status"), 10);
+        if (!Number.isNaN(status)) {
+            selectStatus(status);
+        }
+    });
 });
-btnReceived.addEventListener("click", () => {
-    currentStatus = 1;
-    getUserTourOrders(1, currentStatus);
-});
-btnCompleted.addEventListener("click", () => {
-    currentStatus = 2;
-    getUserTourOrders(1, currentStatus);
-});
-btnCanceled.addEventListener("click", () => {
-    currentStatus = -1;
-    getUserTourOrders(1, currentStatus);
+
+overviewCards.forEach((card) => {
+    card.addEventListener("click", () => {
+        const status = parseInt(card.getAttribute("data-status"), 10);
+        if (!Number.isNaN(status)) {
+            selectStatus(status);
+        }
+    });
 });
 
 function attachViewEvents() {
     document.querySelectorAll(".table-data-view").forEach((item) => {
         item.addEventListener("click", () => {
             const { userId, tourOrderId } = JSON.parse(item.value);
-            console.log("User ID:", userId, "Order ID:", tourOrderId);
-            if(userId && tourOrderId){
-                window.location.href = `/admin-order/user/${userId}/order/${tourOrderId}`
+            if (userId && tourOrderId) {
+                window.location.href = `/admin-order/user/${userId}/order/${tourOrderId}`;
             } else {
-                alert("Lỗi")
+                alert("Lỗi: Không tìm thấy thông tin đơn hàng");
             }
         });
     });
 }
 
+// Hàm xử lý tìm kiếm đơn hàng theo mã đơn
+function searchOrders(keyword) {
+    if (!keyword) {
+        getUserTourOrders(pageCurrent, currentStatus);
+    } else {
+        const cleanKeyword = keyword.replace(/^#/, "");
+        const filteredOrder = utos.filter((u) => String(u?.id?.tourOrderId) === cleanKeyword);
+        renderData(filteredOrder);
+    }
+}
+
+// Gán sự kiện tìm kiếm cho ô nhập liệu
+if (searchInput) {
+    searchInput.addEventListener("input", (event) => {
+        const keyword = event.target.value.trim();
+        searchOrders(keyword);
+    });
+}
 
 // Khởi tạo
-document.addEventListener("DOMContentLoaded", () => {
+function initOrderAdmin() {
+    updateActiveStatusUI(currentStatus);
     getUserTourOrdersQuantity(0);
     getUserTourOrdersQuantity(1);
     getUserTourOrdersQuantity(2);
     getUserTourOrdersQuantity(-1);
     getUserTourOrders(1, currentStatus);
-});
-// Hàm xử lý tìm kiếm voucher
-function searchOrders(keyword) {
-    if (!keyword) {
-        // alert("Không có dữ liệu để tìm kiếm!");
-        getUserTourOrders(pageCurrent,currentStatus)
-    } else {
-        const filteredOrder = utos.filter(u => u.id.tourOrderId == keyword);
-        renderData(filteredOrder);
-
-    }
 }
 
-
-// Gán sự kiện tìm kiếm cho ô nhập liệu
-const searchInput = document.querySelector('.action__search--text');
-searchInput.addEventListener('input', (event) => {
-    const keyword = event.target.value.trim();
-    searchOrders(keyword);
-});
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initOrderAdmin);
+} else {
+    initOrderAdmin();
+}
