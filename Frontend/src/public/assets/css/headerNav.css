@@ -14,7 +14,7 @@
 }
 
 .header .header__container {
-  max-width: 1320px !important;
+  max-width: 1400px !important;
   width: 100% !important;
   margin: 0 auto !important;
   padding: 0 20px !important;
@@ -169,6 +169,60 @@
 
 .header__nav-link--orders:hover i {
   color: #ffffff !important;
+}
+
+/* Nút tắt Dashboard dành riêng cho Admin */
+#header-nav-admin-dashboard.is-hidden,
+#header-nav-admin-dashboard[style*="display: none"] {
+  display: none !important;
+}
+
+.header__nav-link--admin {
+  background: linear-gradient(135deg, #0b5da7 0%, #2563eb 100%) !important;
+  border: 1px solid #0b5da7 !important;
+  color: #ffffff !important;
+  padding: 8px 13px !important;
+  font-weight: 700 !important;
+  box-shadow: 0 3px 10px rgba(11, 93, 167, 0.28) !important;
+}
+
+.header__nav-link--admin i {
+  color: #ffffff !important;
+  font-size: 1.35rem !important;
+}
+
+.header__nav-link--admin:hover {
+  background: linear-gradient(135deg, #084379 0%, #1d4ed8 100%) !important;
+  color: #ffffff !important;
+  border-color: #084379 !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 5px 14px rgba(11, 93, 167, 0.38) !important;
+}
+
+/* Cân chỉnh nhẹ khoảng cách khi Admin đăng nhập để luôn đủ 1 hàng không tràn */
+.header.header--has-admin .header__left {
+  gap: 10px !important;
+}
+
+.header.header--has-admin .header__nav {
+  gap: 4px !important;
+}
+
+.header.header--has-admin .header__nav-link {
+  padding: 7px 10px !important;
+  font-size: 1.38rem !important;
+}
+
+.header.header--has-admin .header__right {
+  gap: 9px !important;
+}
+
+.header.header--has-admin .header__search {
+  width: 145px !important;
+}
+
+.header.header--has-admin .header__search:focus-within {
+  width: 175px !important;
 }
 
 /* Menu Dropdown xá»• xuá»‘ng cho Ä‘iá»ƒm Ä‘áº¿n */
@@ -492,6 +546,16 @@
 }
 
 /* Responsive Rules to guarantee NO horizontal overflow */
+@media (max-width: 1320px) {
+  .header.header--has-admin .header__hotline-info {
+    display: none !important;
+  }
+  .header.header--has-admin .header__hotline {
+    padding: 4px !important;
+    border-radius: 50% !important;
+  }
+}
+
 @media (max-width: 1200px) {
   .header__hotline-info {
     display: none !important;
@@ -569,5 +633,14 @@ html[data-theme='dark'] .header__infor-customer {
 }
 html[data-theme='dark'] .header__infor-customer-name {
   color: #f8fafc !important;
+}
+html[data-theme='dark'] .header__nav-link--admin {
+  background: linear-gradient(135deg, #2563eb 0%, #0284c7 100%) !important;
+  border-color: #38bdf8 !important;
+  color: #ffffff !important;
+}
+html[data-theme='dark'] .header__nav-link--admin:hover {
+  background: linear-gradient(135deg, #1d4ed8 0%, #0369a1 100%) !important;
+  color: #ffffff !important;
 }
 

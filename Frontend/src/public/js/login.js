@@ -46,14 +46,19 @@ document
           username;
         const actualUserId = jwtResponse.userId || jwtResponse.id || decodedToken.userId || '';
 
+        const roles = decodedToken.roles || [];
+        const primaryRole = roles.includes('ROLE_ADMIN') ? 'ROLE_ADMIN' : 'ROLE_USER';
+
         // Lưu vào cả sessionStorage và localStorage để tránh mất phiên
         sessionStorage.setItem('jwt', jwtResponse.token);
         sessionStorage.setItem('userID', actualUserId);
         sessionStorage.setItem('username', actualUsername);
+        sessionStorage.setItem('userRole', primaryRole);
 
         localStorage.setItem('jwt', jwtResponse.token);
         localStorage.setItem('userID', actualUserId);
         localStorage.setItem('username', actualUsername);
+        localStorage.setItem('userRole', primaryRole);
 
         try {
           await axios.post('/api/v1/auth/login', {
@@ -63,7 +68,6 @@ document
           console.warn('Frontend auth sync warning:', e);
         }
 
-        const roles = decodedToken.roles || [];
         if (roles.includes('ROLE_ADMIN')) {
           window.location.href = '/dashboard';
         } else {
