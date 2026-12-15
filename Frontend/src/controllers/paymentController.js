@@ -8,13 +8,18 @@ const isMockPaypal = () =>
 
 let handleCreateOrder = async (req, res) => {
   try {
+    let data = req.body || {};
     if (isMockPaypal()) {
+      const params = new URLSearchParams({
+        name: data.name || 'Tour du lịch 3TV Travel',
+        description: data.description || 'Đặt tour du lịch tại 3TV Travel',
+        price: data.price || '0.00',
+      });
       return res.status(200).json({
         message: 'OK',
-        url: '/complete-order?mock=true',
+        url: `/paypal-checkout?${params.toString()}`,
       });
     }
-    let data = req.body;
     let url = await paymentService.createOrder(data);
     return res.status(200).json({
       message: 'OK',
@@ -23,9 +28,18 @@ let handleCreateOrder = async (req, res) => {
   } catch (error) {
     console.log('error : ', error);
     return res.status(500).json({
-      message: 'Lỗi call api', 
+      message: 'Lỗi call api',
     });
   }
+};
+
+let handleMockCheckoutPage = (req, res) => {
+  const { name, description, price } = req.query;
+  return res.render('customer/paypalCheckout.ejs', {
+    name: name || 'Tour du lịch 3TV Travel',
+    description: description || 'Đặt tour du lịch tại 3TV Travel',
+    price: price || '0.00',
+  });
 };
 
 let handleCompleteOrder = async (req, res) => {
@@ -41,5 +55,6 @@ let handleCompleteOrder = async (req, res) => {
 
 module.exports = {
   handleCreateOrder: handleCreateOrder,
+  handleMockCheckoutPage: handleMockCheckoutPage,
   handleCompleteOrder: handleCompleteOrder,
 };

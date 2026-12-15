@@ -200,6 +200,13 @@ const initWebRouters = (app) => {
     }
   );
 
+  // Trang thanh toán PayPal Sandbox Checkout
+  router.get(
+    '/paypal-checkout',
+    authMiddleware.checkLogged,
+    paymentController.handleMockCheckoutPage
+  );
+
   // Đặt tour thành công
   router.get(
     '/complete-order',

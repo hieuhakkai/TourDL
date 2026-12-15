@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thanh toán qua PayPal - 3TV Travel</title>
+    <link
+      rel="icon"
+      href="/assets/image/logo/logo-load.png"
+      type="image/icon type"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+          sans-serif;
+        background: #f5f7fa;
+        color: #1f2937;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+      .pp-topbar {
+        background: #ffffff;
+        border-bottom: 1px solid #e5e7eb;
+        padding: 16px 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .pp-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .pp-logo {
+        font-size: 26px;
+        font-weight: 800;
+        letter-spacing: -0.5px;
+      }
+      .pp-logo .pay {
+        color: #003087;
+      }
+      .pp-logo .pal {
+        color: #0070ba;
+      }
+      .pp-sandbox-badge {
+        background: #eff6ff;
+        color: #1d4ed8;
+        border: 1px solid #bfdbfe;
+        font-size: 11px;
+        font-weight: 700;
+        padding: 3px 8px;
+        border-radius: 999px;
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+      }
+      .pp-secure {
+        font-size: 13px;
+        color: #6b7280;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .pp-container {
+        flex: 1;
+        max-width: 920px;
+        width: 100%;
+        margin: 36px auto;
+        padding: 0 20px;
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 24px;
+        align-items: start;
+      }
+      @media (max-width: 768px) {
+        .pp-container {
+          grid-template-columns: 1fr;
+          margin: 20px auto;
+        }
+      }
+      .pp-card {
+        background: #ffffff;
+        border: 1px solid #e5e7eb;
+        border-radius: 16px;
+        padding: 26px;
+        box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+      }
+      .pp-card h2 {
+        font-size: 18px;
+        font-weight: 700;
+        color: #0f172a;
+        margin-bottom: 18px;
+      }
+      .pp-account-box {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 14px 16px;
+        margin-bottom: 20px;
+      }
+      .pp-account-email {
+        font-size: 14px;
+        font-weight: 600;
+        color: #1e293b;
+      }
+      .pp-account-sub {
+        font-size: 12px;
+        color: #64748b;
+        margin-top: 2px;
+      }
+      .pp-method-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-bottom: 22px;
+      }
+      .pp-method {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border: 2px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 14px 16px;
+        cursor: pointer;
+        transition: border-color 0.15s ease, background 0.15s ease;
+      }
+      .pp-method.active {
+        border-color: #0070ba;
+        background: #f0f7ff;
+      }
+      .pp-method-left {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .pp-method input[type='radio'] {
+        width: 18px;
+        height: 18px;
+        accent-color: #0070ba;
+      }
+      .pp-method-title {
+        font-size: 14px;
+        font-weight: 700;
+        color: #0f172a;
+      }
+      .pp-method-sub {
+        font-size: 12px;
+        color: #64748b;
+        margin-top: 2px;
+      }
+      .pp-method-badge {
+        font-size: 12px;
+        font-weight: 700;
+        color: #003087;
+        background: #e0ecff;
+        padding: 4px 10px;
+        border-radius: 8px;
+      }
+      .pp-btn-pay {
+        width: 100%;
+        padding: 15px 20px;
+        border: none;
+        border-radius: 999px;
+        background: #0070ba;
+        color: #ffffff;
+        font-size: 16px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background 0.15s ease, transform 0.1s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+      .pp-btn-pay:hover:not(:disabled) {
+        background: #005ea6;
+      }
+      .pp-btn-pay:disabled {
+        opacity: 0.7;
+        cursor: wait;
+      }
+      .pp-cancel-wrap {
+        text-align: center;
+        margin-top: 14px;
+      }
+      .pp-cancel-link {
+        color: #0070ba;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+      }
+      .pp-cancel-link:hover {
+        text-decoration: underline;
+      }
+      .pp-merchant {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding-bottom: 16px;
+        border-bottom: 1px solid #e5e7eb;
+        margin-bottom: 16px;
+      }
+      .pp-merchant img {
+        height: 34px;
+        width: auto;
+        object-fit: contain;
+      }
+      .pp-merchant-name {
+        font-size: 15px;
+        font-weight: 700;
+        color: #0f172a;
+      }
+      .pp-merchant-sub {
+        font-size: 12px;
+        color: #64748b;
+      }
+      .pp-summary-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 14px;
+        margin-bottom: 12px;
+        color: #334155;
+      }
+      .pp-summary-row .label {
+        color: #64748b;
+        flex-shrink: 0;
+      }
+      .pp-summary-row .val {
+        font-weight: 600;
+        text-align: right;
+      }
+      .pp-total {
+        border-top: 1px solid #e5e7eb;
+        margin-top: 14px;
+        padding-top: 14px;
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+      }
+      .pp-total-label {
+        font-size: 15px;
+        font-weight: 700;
+        color: #0f172a;
+      }
+      .pp-total-usd {
+        font-size: 22px;
+        font-weight: 800;
+        color: #003087;
+      }
+      .pp-total-vnd {
+        font-size: 13px;
+        color: #64748b;
+        text-align: right;
+        margin-top: 4px;
+      }
+      .pp-note {
+        margin-top: 16px;
+        padding: 12px 14px;
+        background: #f8fafc;
+        border-radius: 10px;
+        font-size: 12px;
+        color: #64748b;
+        line-height: 1.5;
+      }
+      .pp-footer {
+        text-align: center;
+        padding: 18px;
+        font-size: 12px;
+        color: #94a3b8;
+      }
+      .spinner {
+        width: 18px;
+        height: 18px;
+        border: 2.5px solid rgba(255, 255, 255, 0.4);
+        border-top-color: #ffffff;
+        border-radius: 50%;
+        animation: spin 0.7s linear infinite;
+        display: none;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="pp-topbar">
+      <div class="pp-brand">
+        <div class="pp-logo">
+          <span class="pay">Pay</span><span class="pal">Pal</span>
+        </div>
+        <span class="pp-sandbox-badge">Sandbox Checkout</span>
+      </div>
+      <div class="pp-secure">🔒 Kết nối bảo mật SSL 256-bit</div>
+    </header>
+
+    <main class="pp-container">
+      <!-- Cột trái: Phương thức thanh toán -->
+      <section class="pp-card">
+        <h2>Chọn nguồn tiền thanh toán</h2>
+
+        <div class="pp-account-box">
+          <div>
+            <div class="pp-account-email" id="buyerEmail">
+              sb-buyer@personal.example.com
+            </div>
+            <div class="pp-account-sub">Tài khoản PayPal Sandbox (Đã xác minh)</div>
+          </div>
+          <span class="pp-method-badge">USD</span>
+        </div>
+
+        <div class="pp-method-list">
+          <label class="pp-method active">
+            <div class="pp-method-left">
+              <input type="radio" name="payMethod" value="balance" checked />
+              <div>
+                <div class="pp-method-title">Số dư PayPal Balance</div>
+                <div class="pp-method-sub">Khả dụng: $5,000.00 USD</div>
+              </div>
+            </div>
+            <span class="pp-method-badge">PayPal</span>
+          </label>
+
+          <label class="pp-method">
+            <div class="pp-method-left">
+              <input type="radio" name="payMethod" value="visa" />
+              <div>
+                <div class="pp-method-title">Thẻ Visa •••• 4242</div>
+                <div class="pp-method-sub">Thẻ ghi nợ / tín dụng quốc tế</div>
+              </div>
+            </div>
+            <span class="pp-method-badge">VISA</span>
+          </label>
+        </div>
+
+        <button id="btnConfirmPay" class="pp-btn-pay" type="button">
+          <span class="spinner" id="paySpinner"></span>
+          <span id="payBtnText">Hoàn tất thanh toán ($<%= price %> USD)</span>
+        </button>
+
+        <div class="pp-cancel-wrap">
+          <a href="/cancel-order" class="pp-cancel-link"
+            >Hủy và quay lại 3TV Travel</a
+          >
+        </div>
+      </section>
+
+      <!-- Cột phải: Tóm tắt đơn hàng -->
+      <aside class="pp-card">
+        <div class="pp-merchant">
+          <img src="/assets/image/logo/logo-header.png" alt="3TV Travel" />
+          <div>
+            <div class="pp-merchant-name">3TV Travel</div>
+            <div class="pp-merchant-sub">Cổng thanh toán đặt tour trực tuyến</div>
+          </div>
+        </div>
+
+        <h2>Chi tiết đơn đặt tour</h2>
+
+        <div class="pp-summary-row">
+          <span class="label">Chương trình tour:</span>
+          <span class="val"><%= name %></span>
+        </div>
+
+        <div class="pp-summary-row">
+          <span class="label">Mô tả:</span>
+          <span class="val"><%= description %></span>
+        </div>
+
+        <div class="pp-summary-row" id="tourCodeRow" style="display: none">
+          <span class="label">Mã tour:</span>
+          <span class="val" id="tourCodeVal"></span>
+        </div>
+
+        <div class="pp-summary-row" id="memberRow" style="display: none">
+          <span class="label">Số hành khách:</span>
+          <span class="val" id="memberVal"></span>
+        </div>
+
+        <div class="pp-total">
+          <span class="pp-total-label">Tổng thanh toán</span>
+          <div>
+            <div class="pp-total-usd">$<%= price %> USD</div>
+            <div class="pp-total-vnd" id="vndTotal"></div>
+          </div>
+        </div>
+
+        <div class="pp-note">
+          Tỷ giá quy đổi tham khảo: 1 USD = 23.000 ₫. Sau khi bấm
+          <strong>Hoàn tất thanh toán</strong>, hệ thống sẽ xác nhận giao dịch
+          và tự động lưu đơn đặt tour của bạn trên 3TV Travel.
+        </div>
+      </aside>
+    </main>
+
+    <footer class="pp-footer">
+      © 2026 PayPal Sandbox Checkout · Đối tác thanh toán của 3TV Travel
+    </footer>
+
+    <script>
+      // Highlight radio method selection
+      document.querySelectorAll('.pp-method').forEach((card) => {
+        card.addEventListener('click', () => {
+          document
+            .querySelectorAll('.pp-method')
+            .forEach((c) => c.classList.remove('active'));
+          card.classList.add('active');
+          const radio = card.querySelector('input[type="radio"]');
+          if (radio) radio.checked = true;
+        });
+      });
+
+      // Hydrate extra order info from localStorage
+      try {
+        const raw = localStorage.getItem('dataOrderTour');
+        if (raw) {
+          const order = JSON.parse(raw);
+          if (order.tourId) {
+            document.getElementById('tourCodeRow').style.display = 'flex';
+            document.getElementById('tourCodeVal').textContent = order.tourId;
+          }
+          if (order.totalMember) {
+            document.getElementById('memberRow').style.display = 'flex';
+            document.getElementById('memberVal').textContent =
+              order.totalMember + ' khách';
+          }
+          if (order.totalPrice) {
+            document.getElementById('vndTotal').textContent =
+              '≈ ' +
+              new Intl.NumberFormat('vi-VN').format(Number(order.totalPrice)) +
+              ' ₫';
+          }
+        }
+      } catch (e) {}
+
+      // Confirm payment -> redirect to /complete-order?mock=true
+      const btnPay = document.getElementById('btnConfirmPay');
+      const spinner = document.getElementById('paySpinner');
+      const btnText = document.getElementById('payBtnText');
+      btnPay.addEventListener('click', () => {
+        btnPay.disabled = true;
+        spinner.style.display = 'inline-block';
+        btnText.textContent = 'Đang xử lý thanh toán PayPal...';
+        setTimeout(() => {
+          window.location.href = '/complete-order?mock=true';
+        }, 900);
+      });
+    </script>
+  </body>
+</html>
