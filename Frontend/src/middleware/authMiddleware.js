@@ -108,7 +108,7 @@ let authorizationAdmin = (req, res, next) => {
 let authorizationCustomer = (req, res, next) => {
   try {
     let role = res.locals.role;
-    if (role !== 0) {
+    if (role !== 0 && role !== 1) {
       return res.redirect('/login');
     }
     next();
