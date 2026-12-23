@@ -8,15 +8,19 @@ const isMockPaypal = () =>
   process.env.PAYPAL_SECRET === 'your_paypal_secret';
 
 const getRequestBaseUrl = (req) => {
+  const host = req.headers['x-forwarded-host'] || req.get('host');
+  if (host) {
+    const rawProto = req.headers['x-forwarded-proto'] || req.protocol || 'http';
+    const proto = String(rawProto).split(',')[0].trim();
+    return `${proto}://${host}`.replace(/\/+$/, '');
+  }
   if (process.env.APP_FRONTEND_URL) {
     return process.env.APP_FRONTEND_URL.replace(/\/+$/, '');
   }
   if (process.env.URL) {
     return process.env.URL.replace(/\/+$/, '');
   }
-  const proto = req.headers['x-forwarded-proto'] || req.protocol || 'http';
-  const host = req.headers['x-forwarded-host'] || req.get('host');
-  return `${proto}://${host}`;
+  return 'http://localhost:3124';
 };
 
 let handleCreateOrder = async (req, res) => {
@@ -90,33 +94,25 @@ let handleCreateZaloPayOrder = async (req, res) => {
       return buildMockCheckoutResponse();
     }
 
-    try {
-      const baseUrl = getRequestBaseUrl(req);
-      const result = await zalopayService.createZaloPayOrder(
-        {
-          name,
-          description,
-          amountVnd,
-          tourId,
-          userId: res.locals.userId || data.userId || 'customer',
-          bankCode: data.bankCode || '',
-        },
-        baseUrl
-      );
-      return res.status(200).json({
-        message: 'OK',
-        provider: 'zalopay',
-        mode: 'openapi-v2',
-        app_trans_id: result.app_trans_id,
-        url: result.order_url,
-      });
-    } catch (apiError) {
-      console.error(
-        'ZaloPay OpenAPI v2 error, falling back to Sandbox Checkout:',
-        apiError.message
-      );
-      return buildMockCheckoutResponse();
-    }
+    const baseUrl = getRequestBaseUrl(req);
+    const result = await zalopayService.createZaloPayOrder(
+      {
+        name,
+        description,
+        amountVnd,
+        tourId,
+        userId: res.locals.userId || data.userId || 'customer',
+        bankCode: data.bankCode || '',
+      },
+      baseUrl
+    );
+    return res.status(200).json({
+      message: 'OK',
+      provider: 'zalopay',
+      mode: 'openapi-v2',
+      app_trans_id: result.app_trans_id,
+      url: result.order_url,
+    });
   } catch (error) {
     console.log('ZaloPay create order error:', error);
     return res.status(500).json({
@@ -213,6 +209,22 @@ let handleCompleteOrder = async (req, res) => {
         req.query.mock !== 'true'
       ) {
         return res.redirect('/cancel-order');
+      }
+      // Nếu vào trực tiếp không có status=1 và không phải mock thì kiểm tra lại với ZaloPay
+      if (
+        req.query.status === undefined &&
+        req.query.mock !== 'true' &&
+        appTransId
+      ) {
+        try {
+          const queryRes = await zalopayService.queryZaloPayOrderStatus(appTransId);
+          if (!queryRes || queryRes.return_code !== 1) {
+            return res.redirect('/cancel-order');
+          }
+        } catch (qErr) {
+          console.error('[ZaloPay Complete] Query status failed:', qErr.message);
+          return res.redirect('/cancel-order');
+        }
       }
       return res.render('customer/orderTourSuccess', {
         provider: 'zalopay',

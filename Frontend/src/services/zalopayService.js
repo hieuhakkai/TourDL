@@ -5,26 +5,36 @@ const moment = require('moment-timezone');
 const DEFAULT_CREATE_ENDPOINT = 'https://sb-openapi.zalopay.vn/v2/create';
 const DEFAULT_QUERY_ENDPOINT = 'https://sb-openapi.zalopay.vn/v2/query';
 
-const getZaloPayConfig = () => ({
-  app_id: process.env.ZALOPAY_APP_ID || '',
-  key1: process.env.ZALOPAY_KEY1 || '',
-  key2: process.env.ZALOPAY_KEY2 || '',
-  endpoint: process.env.ZALOPAY_ENDPOINT || DEFAULT_CREATE_ENDPOINT,
-  query_endpoint: process.env.ZALOPAY_QUERY_ENDPOINT || DEFAULT_QUERY_ENDPOINT,
-  mode: (process.env.ZALOPAY_MODE || '').toLowerCase(),
-});
+// Thông tin ứng dụng Sandbox công khai chính thức từ tài liệu ZaloPay OpenAPI v2
+const DEFAULT_SANDBOX_APP_ID = '2554';
+const DEFAULT_SANDBOX_KEY1 = 'sdngKKJmqEMzvh5QQcdD2A9XBSKUNaYn';
+const DEFAULT_SANDBOX_KEY2 = 'trMrHtvjo6myautxDUiAcYsVtaeQ8nhf';
+
+const getZaloPayConfig = () => {
+  const envAppId = process.env.ZALOPAY_APP_ID;
+  const envKey1 = process.env.ZALOPAY_KEY1;
+  const envKey2 = process.env.ZALOPAY_KEY2;
+  const hasValidEnvKeys =
+    envAppId &&
+    envAppId !== 'your_zalopay_app_id' &&
+    envKey1 &&
+    envKey1 !== 'your_zalopay_key1' &&
+    envKey2 &&
+    envKey2 !== 'your_zalopay_key2';
+
+  return {
+    app_id: hasValidEnvKeys ? envAppId : DEFAULT_SANDBOX_APP_ID,
+    key1: hasValidEnvKeys ? envKey1 : DEFAULT_SANDBOX_KEY1,
+    key2: hasValidEnvKeys ? envKey2 : DEFAULT_SANDBOX_KEY2,
+    endpoint: process.env.ZALOPAY_ENDPOINT || DEFAULT_CREATE_ENDPOINT,
+    query_endpoint: process.env.ZALOPAY_QUERY_ENDPOINT || DEFAULT_QUERY_ENDPOINT,
+    mode: (process.env.ZALOPAY_MODE || 'sandbox').toLowerCase(),
+  };
+};
 
 const isMockZaloPay = () => {
   const cfg = getZaloPayConfig();
-  if (cfg.mode === 'mock') return true;
-  return (
-    !cfg.app_id ||
-    cfg.app_id === 'your_zalopay_app_id' ||
-    !cfg.key1 ||
-    cfg.key1 === 'your_zalopay_key1' ||
-    !cfg.key2 ||
-    cfg.key2 === 'your_zalopay_key2'
-  );
+  return cfg.mode === 'mock';
 };
 
 const generateAppTransId = () => {
@@ -97,8 +107,10 @@ const createZaloPayOrder = async (inputData, baseUrl) => {
 
   order.mac = createHmacSha256(cfg.key1, macInput);
 
-  const response = await axios.post(cfg.endpoint, null, {
-    params: order,
+  const response = await axios.post(cfg.endpoint, order, {
+    headers: {
+      'Content-Type': 'application/json',
+    },
     timeout: 15000,
   });
 
