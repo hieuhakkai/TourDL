@@ -48,6 +48,22 @@ const initAPIs = (app) => {
     authMiddleware.authorizationAPI,
     paymentController.handleCreateOrder
   );
+  router.post(
+    '/payment/zalopay',
+    authMiddleware.validateAPI,
+    authMiddleware.authorizationAPI,
+    paymentController.handleCreateZaloPayOrder
+  );
+  router.post(
+    '/payment/zalopay/callback',
+    paymentController.handleZaloPayCallback
+  );
+  router.post(
+    '/payment/zalopay/status',
+    authMiddleware.validateAPI,
+    authMiddleware.authorizationAPI,
+    paymentController.handleQueryZaloPayStatus
+  );
   router.post('/auth/login', authController.handleLogin);
   router.post('/auth/logout', (req, res) => {
     res.clearCookie('SessionID', { path: '/' });

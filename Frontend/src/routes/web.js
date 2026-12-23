@@ -207,6 +207,13 @@ const initWebRouters = (app) => {
     paymentController.handleMockCheckoutPage
   );
 
+  // Trang thanh toán ZaloPay Sandbox Checkout
+  router.get(
+    '/zalopay-checkout',
+    authMiddleware.checkLogged,
+    paymentController.handleZaloPayCheckoutPage
+  );
+
   // Đặt tour thành công
   router.get(
     '/complete-order',

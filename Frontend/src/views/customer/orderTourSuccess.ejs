@@ -57,18 +57,18 @@
                   </span>
                 </div>
                 <!-- Item -->
-                <!-- <div class="infor-step__item">
+                <div class="infor-step__item">
                   <span class="infor-step__item-icon">
                     <i class="fa-solid fa-money-bill-wave"></i>
                   </span>
                   <p class="infor-step__item-title">Thanh toán</p>
-                </div> -->
+                </div>
                 <!-- Arrow -->
-                <!-- <div class="infor-step__item">
+                <div class="infor-step__item">
                   <span class="infor-step__item-icon --arrow">
                     <i class="fa-solid fa-right-long"></i>
                   </span>
-                </div> -->
+                </div>
                 <!-- Item -->
                 <div class="infor-step__item active">
                   <span class="infor-step__item-icon"
@@ -86,7 +86,60 @@
               <div class="image-container">
                 <img src="/assets/image/order/thank.png" alt="" />
               </div>
-              <h4 class="text">Thank you!</h4>
+              <h4 class="text">Đặt tour & Thanh toán thành công!</h4>
+              <p
+                style="
+                  font-size: 1.55rem;
+                  color: #334155;
+                  margin-top: 10px;
+                  text-align: center;
+                "
+              >
+                Phương thức:
+                <strong style="color: #0068ff">
+                  <%= (typeof provider !== 'undefined' && provider === 'zalopay') ? 'ZaloPay' : 'PayPal' %>
+                </strong>
+                <% if (typeof appTransId !== 'undefined' && appTransId) { %>
+                  &nbsp;·&nbsp; Mã giao dịch:
+                  <strong style="color: #0f172a"><%= appTransId %></strong>
+                <% } %>
+              </p>
+              <div
+                style="
+                  display: flex;
+                  gap: 12px;
+                  justify-content: center;
+                  margin-top: 20px;
+                "
+              >
+                <a
+                  href="/my-orders"
+                  style="
+                    background: #0b5da7;
+                    color: #fff;
+                    padding: 10px 20px;
+                    border-radius: 8px;
+                    font-size: 1.4rem;
+                    font-weight: 700;
+                    text-decoration: none;
+                  "
+                  >Xem tour đã đặt</a
+                >
+                <a
+                  href="/"
+                  style="
+                    background: #f1f5f9;
+                    color: #0f172a;
+                    padding: 10px 20px;
+                    border-radius: 8px;
+                    font-size: 1.4rem;
+                    font-weight: 700;
+                    text-decoration: none;
+                    border: 1px solid #cbd5e1;
+                  "
+                  >Về trang chủ</a
+                >
+              </div>
             </div>
           </div>
         </div>
@@ -98,21 +151,28 @@
     <!-- Javascript -->
     <%- include('../partials/baseScriptFE')%>
     <script>
-      let dataOrder = localStorage.getItem('dataOrderTour');
-      dataOrder = JSON.parse(dataOrder);
+      let rawOrder = localStorage.getItem('dataOrderTour');
+      let dataOrder = rawOrder ? JSON.parse(rawOrder) : null;
       let callAPICreateOrder = async () => {
+        if (!dataOrder) {
+          setTimeout(function () {
+            window.location.href = '/my-orders';
+          }, 3500);
+          return;
+        }
         try {
           await axios.post('/api/v1/tour-order', dataOrder);
           localStorage.removeItem('dataOrderTour');
         } catch (error) {
           console.log(error);
           alert('Lưu dữ liệu không thành công!');
+        } finally {
+          setTimeout(function () {
+            window.location.href = '/my-orders';
+          }, 3500);
         }
       };
       callAPICreateOrder();
-       setTimeout(function () {
-        window.location.href = '/';
-      }, 3000);
     </script>
     <script src="/js/components/headerLogin.js"></script>
   </body>

@@ -29,6 +29,132 @@
     ></script>
     <!-- Notification -->
     <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+    <style>
+      .payment-methods {
+        margin: 16px 0 18px;
+        padding-top: 14px;
+        border-top: 1px dashed #cbd5e1;
+      }
+      .payment-methods__title {
+        font-size: 1.45rem;
+        font-weight: 800;
+        color: #0f172a;
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+      .payment-methods__title i {
+        color: #0b5da7;
+      }
+      .payment-methods__list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .payment-option {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        background: #ffffff;
+        border: 1.8px solid #dbeafe;
+        border-radius: 12px;
+        padding: 11px 13px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+      .payment-option:hover {
+        border-color: #60a5fa;
+        transform: translateY(-1px);
+      }
+      .payment-option.active {
+        border-color: #0068ff;
+        background: #f0f7ff;
+        box-shadow: 0 4px 12px rgba(0, 104, 255, 0.14);
+      }
+      .payment-option.active[data-method='paypal'] {
+        border-color: #003087;
+        background: #eff6ff;
+        box-shadow: 0 4px 12px rgba(0, 48, 135, 0.14);
+      }
+      .payment-option input[type='radio'] {
+        width: 17px;
+        height: 17px;
+        accent-color: #0068ff;
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+      .payment-option__logo {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+        font-size: 1.35rem;
+        color: #ffffff;
+        flex-shrink: 0;
+        letter-spacing: -0.4px;
+      }
+      .payment-option__logo--zalopay {
+        background: linear-gradient(135deg, #0068ff 0%, #0091ff 62%, #00c853 100%);
+        box-shadow: 0 3px 8px rgba(0, 104, 255, 0.28);
+      }
+      .payment-option__logo--paypal {
+        background: linear-gradient(135deg, #003087 0%, #0070ba 100%);
+        box-shadow: 0 3px 8px rgba(0, 48, 135, 0.28);
+      }
+      .payment-option__info {
+        flex: 1;
+        min-width: 0;
+      }
+      .payment-option__name-row {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        flex-wrap: wrap;
+      }
+      .payment-option__name {
+        font-size: 1.45rem;
+        font-weight: 800;
+        color: #0f172a;
+      }
+      .payment-option__tag {
+        font-size: 1.05rem;
+        font-weight: 700;
+        padding: 2px 7px;
+        border-radius: 999px;
+      }
+      .payment-option__tag--zp {
+        background: #dcfce7;
+        color: #047857;
+      }
+      .payment-option__tag--pp {
+        background: #e0f2fe;
+        color: #0369a1;
+      }
+      .payment-option__desc {
+        font-size: 1.2rem;
+        color: #475569;
+        margin-top: 2px;
+        line-height: 1.35;
+      }
+      #btn-submit__order {
+        padding: 13px 16px !important;
+        border-radius: 10px !important;
+        font-size: 1.45rem !important;
+        transition: all 0.2s ease !important;
+      }
+      #btn-submit__order.btn-zalopay {
+        background: linear-gradient(135deg, #0068ff 0%, #0052cc 100%) !important;
+        box-shadow: 0 6px 16px rgba(0, 104, 255, 0.28) !important;
+      }
+      #btn-submit__order.btn-paypal {
+        background: linear-gradient(135deg, #003087 0%, #0070ba 100%) !important;
+        box-shadow: 0 6px 16px rgba(0, 48, 135, 0.28) !important;
+      }
+    </style>
   </head>
   <body>
     <!-- Header -->
@@ -56,18 +182,18 @@
                   </span>
                 </div>
                 <!-- Item -->
-                <!-- <div class="infor-step__item">
+                <div class="infor-step__item">
                   <span class="infor-step__item-icon">
                     <i class="fa-solid fa-money-bill-wave"></i>
                   </span>
                   <p class="infor-step__item-title">Thanh toán</p>
-                </div> -->
+                </div>
                 <!-- Arrow -->
-                <!-- <div class="infor-step__item">
+                <div class="infor-step__item">
                   <span class="infor-step__item-icon --arrow">
                     <i class="fa-solid fa-right-long"></i>
                   </span>
-                </div> -->
+                </div>
                 <!-- Item -->
                 <div class="infor-step__item">
                   <span class="infor-step__item-icon"
@@ -459,8 +585,38 @@
                     </div>
                   </div>
                 </div>
-                <button id="btn-submit__order">
-                  Đặt tour
+                <div class="payment-methods">
+                  <div class="payment-methods__title">
+                    <i class="fa-solid fa-wallet"></i>
+                    <span>Chọn phương thức thanh toán</span>
+                  </div>
+                  <div class="payment-methods__list">
+                    <label class="payment-option active" data-method="zalopay">
+                      <input type="radio" name="paymentMethod" value="zalopay" checked />
+                      <div class="payment-option__logo payment-option__logo--zalopay">ZP</div>
+                      <div class="payment-option__info">
+                        <div class="payment-option__name-row">
+                          <span class="payment-option__name">ZaloPay</span>
+                          <span class="payment-option__tag payment-option__tag--zp">VNĐ · Nhanh</span>
+                        </div>
+                        <div class="payment-option__desc">Ví ZaloPay, Quét mã QR ngân hàng, Thẻ ATM nội địa</div>
+                      </div>
+                    </label>
+                    <label class="payment-option" data-method="paypal">
+                      <input type="radio" name="paymentMethod" value="paypal" />
+                      <div class="payment-option__logo payment-option__logo--paypal">PP</div>
+                      <div class="payment-option__info">
+                        <div class="payment-option__name-row">
+                          <span class="payment-option__name">PayPal</span>
+                          <span class="payment-option__tag payment-option__tag--pp">USD · Quốc tế</span>
+                        </div>
+                        <div class="payment-option__desc">Tài khoản PayPal hoặc thẻ Visa / MasterCard quốc tế</div>
+                      </div>
+                    </label>
+                  </div>
+                </div>
+                <button id="btn-submit__order" class="btn-zalopay" type="button">
+                  Thanh toán bằng ZaloPay
                 </button>
               </div>
             </div>

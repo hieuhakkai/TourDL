@@ -1,6 +1,6 @@
 let resAPIInfo = async () => {
   try {
-    let userId = sessionStorage.getItem('userID');
+    let userId = sessionStorage.getItem('userID') || localStorage.getItem('userID');
     let res = await axios.get(`/api/v1/users/${userId}`);
     return res.data.data;
   } catch (error) {
@@ -321,20 +321,58 @@ let getMembers = () => {
   return arrayMembers;
 };
 
+let getSelectedPaymentMethod = () => {
+  let selected = document.querySelector('input[name="paymentMethod"]:checked');
+  return selected ? selected.value : 'zalopay';
+};
+
+let initPaymentMethodSelector = () => {
+  let options = document.querySelectorAll('.payment-option');
+  let buttonSubmit = document.querySelector('#btn-submit__order');
+  if (!options.length || !buttonSubmit) return;
+
+  let syncButtonUI = (method) => {
+    buttonSubmit.classList.remove('btn-zalopay', 'btn-paypal');
+    if (method === 'paypal') {
+      buttonSubmit.classList.add('btn-paypal');
+      buttonSubmit.innerText = 'Thanh toán bằng PayPal';
+    } else {
+      buttonSubmit.classList.add('btn-zalopay');
+      buttonSubmit.innerText = 'Thanh toán bằng ZaloPay';
+    }
+  };
+
+  options.forEach((opt) => {
+    opt.addEventListener('click', () => {
+      options.forEach((o) => o.classList.remove('active'));
+      opt.classList.add('active');
+      let radio = opt.querySelector('input[name="paymentMethod"]');
+      if (radio) {
+        radio.checked = true;
+        syncButtonUI(radio.value);
+      }
+    });
+  });
+
+  syncButtonUI(getSelectedPaymentMethod());
+};
+
 let handleOrderTour = async () => {
   let totalPrice = document.querySelector('.customer-bill__final-value-bill')
     .dataset.value;
   let note = document.querySelector('.customer__note').value;
   let totalMember = getTotalMember();
   let tourId = document.querySelector('.infor-tour-id-span').innerText.trim();
-  let userId = sessionStorage.getItem('userID');
+  let userId = sessionStorage.getItem('userID') || localStorage.getItem('userID');
   let tourStartDate = getTourStartDate();
   let members = getMembers();
+  let paymentMethod = getSelectedPaymentMethod();
   let data = {
     totalPrice: totalPrice,
     note: note,
     totalMember: totalMember,
     tourId: tourId,
+    paymentMethod: paymentMethod,
     userTourOrder: {
       user_Id: userId,
       tour_start_date: tourStartDate,
@@ -347,12 +385,20 @@ let handleOrderTour = async () => {
 let getDataOrder = () => {
   let finalBill = document.querySelector('.customer-bill__final-value-bill')
     .dataset.value;
-  let price = parseInt(finalBill) / 23000;
-  let name = document.querySelector('.infor-tour-name').innerText;
-  let username = document.querySelector('p.name').innerText;
+  let amountVnd = parseInt(finalBill, 10) || 0;
+  let price = amountVnd / 23000;
+  let name = document.querySelector('.infor-tour-name').innerText.trim();
+  let tourId = document.querySelector('.infor-tour-id-span').innerText.trim();
+  let username = (document.querySelector('p.name')?.innerText || '').trim();
+  let userId = sessionStorage.getItem('userID') || localStorage.getItem('userID');
+  let paymentMethod = getSelectedPaymentMethod();
   return {
+    paymentMethod: paymentMethod,
+    tourId: tourId,
+    userId: userId,
     name: name,
-    description: `${username} đặt tour du lịch tại 3TV tour`,
+    description: `${username || 'Khách hàng'} đặt tour du lịch tại 3TV Travel`,
+    amountVnd: amountVnd,
     price: price.toFixed(2),
   };
 };
@@ -365,13 +411,26 @@ let handleAbateTour = () => {
       swal('Lỗi!', 'Yêu cầu nhập đầy đủ dữ liệu, đầy đủ, đúng!', 'error');
       return;
     } else {
+      let originalText = buttonSubmit.innerText;
+      buttonSubmit.disabled = true;
+      buttonSubmit.innerText = 'Đang chuyển tới cổng thanh toán...';
       await handleOrderTour();
       try {
         let data = getDataOrder();
-        let res = await axios.post('/api/v1/payment', data);
-        window.location.href = res.data.url;
+        let endpoint =
+          data.paymentMethod === 'zalopay'
+            ? '/api/v1/payment/zalopay'
+            : '/api/v1/payment';
+        let res = await axios.post(endpoint, data);
+        if (res.data && res.data.url) {
+          window.location.href = res.data.url;
+        } else {
+          throw new Error('Không nhận được đường dẫn thanh toán');
+        }
       } catch (error) {
         console.log(error);
+        buttonSubmit.disabled = false;
+        buttonSubmit.innerText = originalText;
         swal('Lỗi!', 'Lỗi thanh toán từ hệ thống', 'error');
       }
     }
@@ -380,6 +439,7 @@ let handleAbateTour = () => {
 
 let loadEventHTML = () => {
   handleEventChangeSize();
+  initPaymentMethodSelector();
   handleAbateTour();
 };
 
